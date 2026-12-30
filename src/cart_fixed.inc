@@ -2,10 +2,12 @@
 ; cloth's RAM, or a slice of data, is in the window instead of the program.
 ;
 ;   ClKernel  the cloth, and the five lines of words under it
+;   TwoLines  the last two of those lines, under the title
 ;   Peek      A = the byte at sptr, and Y, of slice dslice
 ;   RowOut    line6 to four lines of the back bank
 ;   FineOut   A and X, a row of the fine rune, to three lines of the front bank
 ;   FarStr    half a line of words, from slice dslice
+;   QrPut, QrTurn, QrShow  the QR code's, with its bank of RAM in the window
 ;   Noise, Sound
 
 ; A bank of the cloth: eight blocks of 128 bytes, a byte for each of 92 lines, the lowest first.
@@ -109,6 +111,9 @@ ClEnd   IF >ClLine != >*
         jsr Return
         sta HMCLR
         ldy #29
+        .byte $2C               ; skips the next one
+TwoLines
+        ldy #15
         lda #RAM_PIC
         sta $3E
 ; falls through
@@ -227,6 +232,23 @@ FarStr  lda #12
 .in     sta curslice
         sta $3F
         rts
+
+; The QR code's, HEXON's.
+;   QrPut   A to the RAM at wp, and Y        QrTurn  the dots qmask of byte X, turned over
+;   QrShow  the kernel, in the RAM
+QrPut   ldx #RAM_QR
+        stx $3E
+        sta (wp),y
+        jmp AsBack
+QrTurn  lda #RAM_QR
+        sta $3E
+        lda $F000,x
+        eor qmask
+        sta $F000+WOFF,x
+        jmp AsBack
+QrShow  lda #RAM_QR
+        sta $3E
+        jmp $F100               ; QrKern's copy
 
         SUBROUTINE
 Noise   sta loud                ; A how loud, X what kind, Y how high

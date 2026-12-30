@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How AI was used · RUNON for the Atari 2600</title>
+<meta name="description" content="RUNON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-31: a brief, a page, a cartridge that…">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body class="page-ai-use" style="--light: #e0a765; --dark: #2e1a0c">
+<nav class="bar">
+  <a class="brand" href="./">RUNON</a>
+  <a href="report.html">Readings</a>
+  <a href="manual.html">Manual</a>
+  <a href="ai-use.html">How made</a>
+</nav>
+<div class="doc-head">
+  <h1>How AI was used</h1>
+  
+</div>
+<main class="doc-wrap">
+  
+  <article class="doc">
+<p>RUNON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-31: a brief, a page, a cartridge that gives a whole reading and sends it to a phone, and a manual.</p>
+<h2 id="what-generative-ai-models-did">What generative AI models did</h2>
+<ul>
+<li><strong>The brief.</strong> Looked up the history, suggested the name and how it could work on the console, and wrote <a href="brief.html"><code>BRIEF.md</code></a>.</li>
+<li><strong>The cartridge.</strong> Drew the 69 runes as strokes, wrote the 207 readings, the 6502 assembly code, the Python programs that make its pictures and tables, and the sounds.</li>
+<li><strong>The title.</strong> Drew the squirrel in the bag, in code, and wrote the page about how it works.</li>
+<li><strong>The QR code and the page it opens.</strong> Wrote the code that draws the QR code on the console, and the page with the longer reading: its design, its script, and a paragraph for each of the 69 runes.</li>
+<li><strong>The manual.</strong> Wrote it, checked its history against what could be found, and took its pictures from the cartridge in an emulator.</li>
+<li><strong>The tests.</strong> Wrote the program that plays the cartridge and checks it.</li>
+<li><strong>The page.</strong> Wrote the words, the HTML, the styles and the script. An image model painted the cabinet and the dust sheets, from descriptions that a language model wrote.</li>
+<li><strong>The documents.</strong> Wrote the README, the journal and this page.</li>
+</ul>
+<h2 id="what-i-did">What I did</h2>
+<p>I asked what could follow NUMERON, ASTRON and ARCANON, named runes as one of them, and asked for a brief. I agreed to the name. I asked for every one to work on the Atari 2600, and for all three rows of runes to be in this one. When BIORON was finished I said to start it. I looked at the first cartridge, and asked for a title, a page about how it works, and QR codes for the manual and for a longer reading.</p>
+<p>I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.</p>
+<h2 id="what-ai-did-not-make">What AI did not make</h2>
+<p>The fonts on the page are Limelight, by Eben Sorkin, and Alegreya Sans, by Juan Pablo del Peral. The runes are the letters of peoples of northern Europe. What we know of their names comes from old rune poems, and from the scholars who edited them. The readings of two rows start from the verses in those poems, in the translation by Bruce Dickins, and none of the translation is copied. The shapes were checked against a typeface that has every rune. The lab kit under the cartridge is this studio's own, made in the same way. dasm assembles the code. The brief lists where the facts came from.</p>
+<h2 id="how-the-work-is-checked">How the work is checked</h2>
+<ul>
+<li>I will play it in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600, early in the build and again when it is finished. I plan to try it on an UnoCart and a Wi-Fi cartridge too.</li>
+<li>I check the work by playing it. I do not review the code line by line; the automated checks below do that job.</li>
+<li>A program plays the cartridge with the joystick, in an emulator of the console's processor that counts every cycle. It draws every one of the 69 runes in each of the three places, and compares the stones, the runes and the words with what they should be. It checks that a stone that is out does not come again, and that every stone in the bag is as likely as the others. It goes in and out of the title, the page about how it works and the QR code, and compares every dot and colour of those with the drawings they came from. It also presses buttons at random, and checks that every frame has the right number of lines.</li>
+<li>It compares the QR code with one made in Python, square by square, for every hand of stones it draws, and a separate program read one off a picture of the screen. Another test compares the report page's stones and words with the cartridge's for 3,000 readings, and feeds the page broken links and files.</li>
+<li>The pages were opened by a program at several screen sizes. It lifted the sheet, used the report's buttons and looked for errors.</li>
+</ul>
+<p>Mistakes may remain. If you find one, please <a href="https://github.com/retroverse-studios/runon-2600/issues">open an issue</a> or send a pull request.</p>
+<h2 id="the-project-history">The project history</h2>
+<p>Commits that a model helped with carry a <code>Co-Authored-By</code> line. So far that is all of them.</p>
+
+  </article>
+</main>
+<footer>
+  <p>It is for fun. There is no scientific evidence that it tells you anything, and nothing here predicts anything.</p>
+  <p>RUNON is made by <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> with the help of generative AI models: <a href="ai-use.html">how</a>. This page is made from <code>AI-USE.md</code> in the <a href="https://github.com/retroverse-studios/runon-2600">repository</a>.</p>
+  <p>Not made or endorsed by Atari.</p>
+</footer>
+</body>
+</html>

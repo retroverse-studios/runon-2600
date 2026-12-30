@@ -1,4 +1,4 @@
-; game.inc: the game, the kit's room 0.
+; game.inc: the game, the kit's room 3.
 ;
 ; Choose one of three bags. Hold fire and the bag rattles; let go and a stone comes out of
 ; it. That happens three times: how it is, the snag, and something to try. Then all three
@@ -14,10 +14,12 @@ S_SHAKE = 2
 S_STONE = 3                     ; a blank stone comes out,
 S_CUT   = 4                     ; and its rune is cut
 S_READ  = 5                     ; its words
-S_ALL   = 6                     ; all three
+S_ALL   = 6                     ; all three,
+S_END   = 7                     ; and what next?
 
 C_PAINT = $40                   ; the colour in the cut
 LEAST   = 24                    ; frames a shake lasts at least
+ALONE   = 112                   ; two minutes with nobody there, 64 frames each
 
 ROW_TICKS  = 24                 ; a row of the cloth: 1,323 cycles were measured
 FINE_TICKS = 6                  ; a row of the fine rune: 214
@@ -29,11 +31,24 @@ GaInit  lda #1                  ; the random numbers must not all be 0
         sta rnd
         lda #0
         sta front
-        sta set
         sta loud
-        sta tap
-        sta fineat
         sta spot
+        sta idle
+        lda state               ; from the title, or back from the QR code: it says where to go
+        cmp #S_END
+        bne ToPick
+        ldx #2                  ; the shapes of the stones have been written over
+.form   ldy stone,x
+        lda FormOf,y
+        sta form,x
+        dex
+        bpl .form
+        jsr Glow
+        jsr AllCut
+        jsr Cloth
+        lda #24
+        sta fineat
+        jmp ToEnd
 ; ToPick: which bag?
 ToPick  lda #0
         sta drawn
@@ -52,14 +67,16 @@ Chosen  ldx set
         adc #F_NUMBER
         ldy #8
         jsr Fine
-        ldx set
+        jsr Glow
+        txa                     ; PG_ELDER is 0
+        jmp Say
+
+Glow    ldx set                 ; stone, wood or bone
         lda ColLo,x
         sta glow
         lda ColHi,x
         sta glow+1
-        txa                     ; PG_ELDER is 0
-        jmp Say
-
+        rts
 ColLo   .byte <Colour0, <Colour1, <Colour2
 ColHi   .byte >Colour0, >Colour1, >Colour2
 
@@ -94,20 +111,9 @@ Fine    sta finer
         sta fineat
         rts
 
-; Say: page A.
+; Say: page A. A line's colour changes when the line does, in HalfLine.
         SUBROUTINE
 Say     sta page
-        asl
-        asl
-        adc page                ; carry is clear
-        tax
-        ldy #0
-.i      lda PageInks,x
-        sta zc,y
-        inx
-        iny
-        cpy #5
-        bne .i
         lda #10
         sta halves
         rts
@@ -142,11 +148,33 @@ GaWork  cmp #0
         ora tap
         sta tap
         lda btnNew
-        and #$03                ; RESET or SELECT: which bag?
-        beq .play
-        jsr ToPick
+        lsr
+        bcs .title              ; RESET: the title
+        lsr
+        bcc .play
+        jsr ToPick              ; SELECT: which bag?
         jmp Units
-.play   jsr Play
+.title  lda #ROOM_MENU
+        sta nextroom
+        rts
+.play   lda state               ; before the first stone, two minutes of nothing are the title again
+        cmp #S_SHAKE
+        bcs .here
+        lda joyNew
+        ora btnNew
+        ora drawn
+        bne .here
+        lda frame
+        and #$3F
+        bne .stay
+        inc idle
+        lda idle
+        cmp #ALONE
+        bcs .title
+        bcc .stay               ; always
+.here   lda #0
+        sta idle
+.stay   jsr Play
 ; falls through
 ; Units: pieces of drawing, while there is time for one.
 Units   lda rowsto
@@ -185,8 +213,8 @@ Play    ldx state
         lda PlayLo,x
         pha
         rts
-PlayLo  .byte <(Pick-1), <(Bag-1), <(Shake-1), <(Stone-1), <(Cut-1), <(Read-1), <(All-1)
-PlayHi  .byte >(Pick-1), >(Bag-1), >(Shake-1), >(Stone-1), >(Cut-1), >(Read-1), >(All-1)
+PlayLo  .byte <(Pick-1), <(Bag-1), <(Shake-1), <(Stone-1), <(Cut-1), <(Read-1), <(All-1), <(End-1)
+PlayHi  .byte >(Pick-1), >(Bag-1), >(Shake-1), >(Stone-1), >(Cut-1), >(Read-1), >(All-1), >(End-1)
 
 ; Fresh: carry set if fire was pressed since the last time anybody asked.
 Fresh   asl tap                 ; and that leaves it 0
@@ -407,7 +435,7 @@ Turn    lda #6
 
         SUBROUTINE
 All     jsr Fresh
-        bcs .pick
+        bcs ToEnd
         ldx #0
         lda joyNew
         bmi .to                 ; right: the first
@@ -416,7 +444,45 @@ All     jsr Fresh
         ldx #2                  ; left: the last
 .to     stx at
         jmp ToRead
-.pick   jmp ToPick
+.r      rts
+
+; ToEnd: what next? `at` is the choice.
+ToEnd   lda #S_END
+        jsr Go
+        sta at                  ; Go leaves 0
+EndSay  lda at
+        clc
+        adc #PG_END0
+        jmp Say
+
+        SUBROUTINE
+End     jsr Fresh
+        bcs .do
+        ldx at
+        lda joyNew
+        asl
+        bcs .right
+        bpl .r
+        dex                     ; left
+        bpl .put
+        ldx #2
+        bne .put                ; always
+.right  inx
+        cpx #3
+        bne .put
+        ldx #0
+.put    stx at
+        jsr Turn
+        jmp EndSay
+.do     ldx at
+        beq .phone
+        dex
+        beq .again
+        jmp ToPick
+.again  stx at                  ; from the first stone
+        jmp ToRead
+.phone  lda #ROOM_QR
+        sta nextroom
 .r      rts
 
 ; ---------------------------------------------------------------- the units of drawing
@@ -564,10 +630,20 @@ HalfLine
         pha
         lsr                     ; the line, and carry: its right half
         sta slot
+        bcs .right
+        lda page                ; its left half: the line's colour too
+        asl
+        asl
+        adc page                ; carry is clear
+        adc slot
+        tax
+        lda PageInks,x
+        ldx slot
+        sta zc,x
         lda #0
-        bcc .left
-        lda #12
-.left   sta tcol
+        beq .col                ; always
+.right  lda #12
+.col    sta tcol
         lda slot
         asl
         adc slot

@@ -7,7 +7,7 @@ Drives the ROM with the joystick in the kit's cycle-exact 6507. The runes and th
 alike, and every reading in its two lines. Then whole readings, as a player would: every one of the 69 stones in each
 of the three places, with the cloth, the fine rune and the words compared with tools/data.py's. The draw: a copy of
 the program's random numbers in Python says which stone must come, a number that is no stone is thrown back, and so is
-one already out. Then buttons at random; and the checks every kit cartridge owes: every frame 262 lines, no stray
+one already out. What next, the QR code, compared square by square with tools/qr.py, and the way back from it. Then buttons at random; and the checks every kit cartridge owes: every frame 262 lines, no stray
 read or write, the stack clear of the variables.
 """
 import os, random, sys
@@ -16,13 +16,14 @@ from concurrent.futures import ProcessPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path[:0] = [os.path.join(ROOT, "kit", "tools"), os.path.join(ROOT, "tools")]
-import data, runes                              # noqa: E402
+import data, qr, runes                          # noqa: E402, E401
 from font import G, uncells                     # noqa: E402
 from labtest import Lab, report                 # noqa: E402
 
 GLYPH = {tuple(rows): ch for ch, rows in G.items()}
 ROM, SYM = (os.path.join(ROOT, "build", "runon." + e) for e in ("bin", "sym"))
-PICK, BAG, SHAKE, STONE, CUT, READ, ALL = range(7)
+PICK, BAG, SHAKE, STONE, CUT, READ, ALL, END = range(8)
+TITLE, CODE, HOW, GAME = range(4)                # the rooms
 COUNT = [len(r) for _, r in runes.ROWS]
 FIRST = [sum(COUNT[:i]) for i in range(3)]
 SAYS = data.readings()
@@ -49,6 +50,14 @@ class Game(Lab):
         super().__init__(ROM, SYM)
         self.quick()
         self.bad = []
+        self.frames(60)
+        self.enter()
+
+    def enter(self):
+        """From the title to the bags, without the wait for its light to go: tests/test_title.py goes in by its door"""
+        assert self.z("room") == TITLE
+        for name, v in (("state", PICK), ("nextroom", GAME)):
+            self.m.ram[self.sym[name] & 0x7F] = v
         self.until(self.still)
 
     def quick(self):
@@ -93,7 +102,7 @@ class Game(Lab):
 
     def still(self):
         """Nothing left to draw"""
-        return not self.z("clearing") and self.z("front") and not (self.z("rowsto") or self.z("twice") or self.z("halves")) and self.z("fineat") >= 24
+        return self.z("room") == GAME and not self.z("clearing") and self.z("front") and not (self.z("rowsto") or self.z("twice") or self.z("halves")) and self.z("fineat") >= 24
 
     def want(self, good, what):
         if not good and len(self.bad) < 8:
@@ -204,6 +213,26 @@ class Game(Lab):
         if looks:
             self.all_three(where)
 
+    def next(self, choice, where):
+        """What next?"""
+        words = [runes.RUNES[i][2] + " " + runes.RUNES[i][4] for i in self.hand] + PAGES[f"END{choice}"][3:]
+        self.want(self.z("state") == END and self.z("at") == choice, f"{where}: state {self.z('state')}, choice {self.z('at')}")
+        self.expect(self.stones(3), None, words, f"{where}, what next, {choice}")
+
+    def code(self, where):
+        """The QR code, against tools/qr.py, and back to the reading. The three digits by chance are read off it."""
+        self.until(lambda: self.z("room") == CODE and not self.z("clearing") and self.z("qready") and self.z("qstep") == self.sym["QS_DONE"], 300)
+        self.frame()
+        n = qr.SIZES[qr.VERSION][0]
+        shown, found = bytes(self.m.e3ram[self.sym["RAM_QR"]][:6 * n]), ""
+        for spots in qr.path(qr.VERSION):           # the bits, off the picture
+            for y, x in spots:
+                k, bit = qr.strip(qr.VERSION, x)
+                found += str(int(bool(shown[k * n + n - 1 - y] & bit) != ((y + x) % 2 == 0)))
+        key = [int(ch) for ch in f"{int(found[len(qr.FIXED) + 14:][:10], 2):03d}"]
+        text = qr.message(self.hand, key)
+        self.want(qr.reading(text) == self.hand and shown == bytes(qr.picture(qr.VERSION, qr.runon(text))), f"{where}: the QR code for {self.hand}")
+
     def all_three(self, where):
         words = [runes.RUNES[i][2] + " " + runes.RUNES[i][4] for i in self.hand] + PAGES["ALL"][3:]
         self.expect(self.stones(3), None, words, f"{where}, all three")
@@ -223,6 +252,14 @@ def readings(job):
     for i, hand in enumerate(hands):
         g.play(s, hand, rng, looks=i == 0)
         g.press(fire=True)
+        g.next(0, f"bag {s}")
+        g.press(fire=True)
+        g.code(f"bag {s}")
+        g.press(**({"fire": True} if i % 2 else {"stick": "LRUD"[i % 4]}))
+        g.next(0, f"bag {s}, back from the code")
+        g.press("L")
+        g.press(fire=True)
+        g.want(g.z("state") == PICK, "a new bag")
     return owed(g)
 
 
@@ -241,9 +278,17 @@ def ways(s):
     g.press("R")
     g.press(fire=True)
     g.all_three("by fire")
-    for target in (ALL, PICK, BAG, SHAKE, STONE, CUT, READ):       # from each of them, back to the bags
+    g.press(fire=True)
+    for stick, at in ("R", 1), ("R", 2), ("R", 0), ("L", 2), ("L", 1):
+        g.press(stick)
+        g.next(at, f"by the stick {stick}")
+    g.press(fire=True)
+    g.reading(0, 3, "again")
+    g.press("L")
+    g.press(fire=True)
+    for target in (END, PICK, BAG, SHAKE, STONE, CUT, READ, ALL):       # from each of them, to the title or the bags
         for how in ("reset", "select"):
-            if target != ALL:
+            if target != END or how == "select":
                 g.until(lambda: g.z("state") == PICK and g.still())
             for _ in range(1500):
                 if g.z("state") == target:
@@ -251,6 +296,9 @@ def ways(s):
                 g.frame(fire=g.z("clock") < 30 if g.z("state") == SHAKE else g.n % 8 < 3)      # hold it to shake, and press it to go on
             g.want(g.z("state") == target, f"never came to state {target}")
             g.press(**{how: True})
+            if how == "reset":
+                g.until(lambda: g.z("room") == TITLE, 9)
+                g.enter()
             g.want(g.z("state") == PICK and g.z("drawn") == 0, f"{how} in state {target} goes to {g.z('state')}")
             g.expect(["bag"] * 3, (len(data.FORMS) + s, s), PAGES[data.PAGES[s][0]], f"after {how} in state {target}")
     # every number from 0 to 31: the first stone is that one, or it is thrown back and the bag shaken on
@@ -262,7 +310,7 @@ def ways(s):
             g.want(g.z("state") == STONE and g.z("stone") == FIRST[s] + v, f"{v} draws {g.z('stone')}")
         else:
             g.want(g.z("state") == SHAKE and g.z("drawn") == 0, f"{v} is no stone and was not thrown back")
-        g.press(reset=True)
+        g.press(select=True)
     # and a stone that is out does not come again
     a, b = rng.sample(range(n), 2)
     g.until(lambda: g.z("state") == PICK and g.still())
@@ -289,12 +337,12 @@ def anything(seed):
         stick, fire = rng.choice(["", "", "L", "R", "U", "D"]), rng.random() < .5
         for _ in range(rng.choice((1, 2, 5, 12, 40))):
             g.frame(stick, fire, reset=rng.random() < .002, select=rng.random() < .002)
-        if g.z("state") >= READ:
+        if g.z("room") == GAME and g.z("state") >= READ:
             n = g.z("drawn")
             hand = [g.z("stone", i) for i in range(n)]
             s = g.z("set")
             g.want(1 <= n <= 3 and len(set(hand)) == n and all(FIRST[s] <= h < FIRST[s] + COUNT[s] for h in hand), f"stones {hand} from bag {s}")
-    g.until(lambda: g.still())
+    g.frames(60)
     return owed(g)
 
 
@@ -329,8 +377,8 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(int(os.environ.get("JOBS", min(8, os.cpu_count() or 1)))) as pool:
         done = list(pool.map(job, sorted(jobs, key=lambda j: j[0] is readings)))    # the longest first
     done = done[8:] + done[:8]
-    for name, part in (("every stone in every place: the cloth, the rune and the words", done[:first]),
-                       ("the stick, RESET and SELECT; every number from 0 to 31; no stone twice", done[first:first + 3]),
+    for name, part in (("every stone in every place: the cloth, the rune, the words and the QR code", done[:first]),
+                       ("the stick, what next, RESET and SELECT; every number from 0 to 31; no stone twice", done[first:first + 3]),
                        ("buttons at random", done[first + 3:])):
         bad = [b for p, _ in part for b in p]
         results.append((not bad, f"{name} ({sum(n for _, n in part):,} frames)" + "".join("\n          " + b for b in bad[:8])))

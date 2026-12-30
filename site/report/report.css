@@ -1,0 +1,82 @@
+/* report.html: a reading, and the shelf of them. style.css has the rest. */
+[hidden] { display: none !important; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; padding: 0.5rem var(--side); }
+.bar a { color: var(--ink); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.bar a:hover, .bar [aria-current] { color: var(--light); }
+.bar .brand { font: 400 1.5rem/1 Limelight, serif; color: var(--light); margin-right: auto; }
+@media (max-width: 30rem) { .bar { gap: 0 0.85rem; font-size: 1.05rem; } .bar .brand { font-size: 1.25rem; flex-basis: 100%; } }
+.page-report main { padding: 1.5rem var(--side) 2rem; }
+.page-report section { padding: 0; }
+.page-report #make { scroll-margin-top: 1rem; }
+.page-report #shelf { margin-top: 3.4rem; max-width: 46rem; }
+.page-report h1 { font-size: clamp(2.2rem, 5.5vw, 3.8rem); line-height: 1.05; margin: 0.4rem 0 1.6rem; overflow-wrap: anywhere; outline: none; }
+.page-report h2 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+.notice { border: 1px solid var(--light); border-radius: 8px; padding: 0.7rem 1rem; margin: 0 0 1.4rem; }
+.notice button { margin-left: 0.8rem; }
+.says { font-size: 1.5rem; line-height: 1.35; margin-top: 0.5rem; text-wrap: pretty; }
+#report { display: grid; gap: 2.6rem; }
+#report h1 { margin-bottom: 0; }
+#bag { margin-top: -1.4rem; max-width: 46rem; }
+.all p { max-width: 46rem; }
+.all p + p { margin-top: 0.7rem; }
+/* a rune, cut in stone, wood or bone */
+.piece { width: 100%; height: auto; display: block; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.piece .body { stroke: #0008; stroke-width: 2; }
+.stone .body { fill: #b4b2ac; }
+.wood .body { fill: #a26b35; }
+.bone .body { fill: #ded0a4; }
+.piece .cut { fill: none; stroke: #5a0a06; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+#row { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr)); gap: 1.1rem 0.6rem; }
+#row li { text-align: center; font-size: 1.02rem; line-height: 1.25; padding: 0.5rem 0.3rem; border: 2px solid transparent; border-radius: 10px; break-inside: avoid; }
+#row .piece { width: 3rem; margin: 0 auto 0.35rem; }
+#row .mine { border-color: var(--hue); }
+#row span { display: block; }
+#row small { color: var(--hue); font-size: 1rem; }
+#parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr)); gap: 2.4rem 3rem; }
+.pair { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1.6rem; align-items: start; break-inside: avoid; }
+.pair h3 { font: 400 1.35rem/1.2 Limelight, serif; margin: 0; }
+.pair .says { margin: 0.5rem 0 0.7rem; }
+.pair p + p { margin-top: 0.6rem; }
+/* the cartridge's own colours for the three places */
+.part-1 { --hue: #75b5ef; }
+.part-2 { --hue: #e8a05c; }
+.part-3 { --hue: #9ee07c; }
+.page-report .pair { border-top: 3px solid var(--hue); padding-top: 1rem; }
+.pair h2 { color: var(--hue); }
+#private p + p, #letters p + p { margin-top: 0.7rem; }
+.page-report #private, .page-report #make, .page-report #letters { margin-top: 3.4rem; max-width: 46rem; }
+#lay { max-width: 40rem; margin-top: 1.1rem; }
+#lay select { margin-top: 0.3rem; }
+#three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.1rem 0; }
+#three label { display: block; }
+#three select { width: 100%; margin-left: 0; }
+.peep { display: block; width: 4.4rem; margin: 0.8rem auto 0; }
+#keep { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0.6rem; max-width: 46rem; }
+.wide { grid-column: 1 / -1; }
+#keep .small { margin: 0; }
+label { font-weight: 700; }
+input, select { font: 400 1.15rem/1.2 'Alegreya Sans', sans-serif; color: var(--ink); background: #140b08; border: 2px solid var(--soft); border-radius: 8px; min-height: 44px; padding: 0.4rem 0.7rem; width: 100%; }
+label select { width: auto; max-width: 100%; margin-left: 0.4rem; }
+#list { list-style: none; padding: 0; }
+#list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem 1rem; align-items: center; border-top: 1px solid #4a3a2a; padding: 0.7rem 0; }
+#list a { font-weight: 700; overflow-wrap: anywhere; display: inline-block; padding: 0.3rem 0; }
+#list small { display: block; color: var(--soft); font-size: 1.05rem; }
+#shelf .act { margin-top: 1rem; }
+@media (max-width: 52rem) {
+  .pair { grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1.1rem; }
+  #keep { grid-template-columns: 1fr 1fr; }
+  #keep input { grid-column: 1 / -1; }
+}
+@media print {
+  .notice, .bar, #private, #keep, #shelf, #make, #letters { display: none; }
+  .pair { grid-template-columns: 22mm minmax(0, 1fr); }
+  body { background: #fff; color: #000; }
+  h1, h2, .page-report h1, .pair h2 { color: #000; }
+  #row .mine { border-color: #000; }
+  #row small { color: #000; }
+  .small, footer { color: #333; }
+  .page-report main { padding: 0; }
+  footer { padding: 1.5rem 0 0; }
+}
+@media (max-width: 34rem) { #three { grid-template-columns: 1fr; } #three label { display: grid; grid-template-columns: 1fr 3.4rem; gap: 0 1rem; align-items: center; } #three select { grid-column: 1; } .peep { grid-column: 2; grid-row: 1 / 3; width: 3.4rem; margin: 0; } }
+@media (min-width: 68rem) { #parts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4rem 2rem; } #parts .pair { grid-template-columns: 4.6rem minmax(0, 1fr); gap: 1.1rem; } }

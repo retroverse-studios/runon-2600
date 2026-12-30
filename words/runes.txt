@@ -1,0 +1,79 @@
+# The longer words, for the page that the QR code opens, and for the manual.
+#   NAME | what the name meant, and what its old verse says | what to do with it, whichever place it is in
+# The verses are told in our own words, from the Old English poem and from the Norwegian and Icelandic ones.
+# The Elder row has no poem. Its names are worked out by scholars from the later rows, and nobody wrote them down at the time.
+
+[ELDER]
+FEHU | Cattle, and so wealth, because cattle were what people counted. Money you could milk. | Count what you have, including the things nobody would steal. Then look at what it costs you to keep.
+URUZ | The aurochs, a wild ox as tall as a tall man. The last one died in Poland in 1627. | Strength with nowhere to go knocks things over. Give yours a job, and a gate it is allowed to go through.
+THURISAZ | A giant, of the kind that gods in the stories were always quarrelling with. In England the name was changed to a thorn. | Some large things can be left alone. Ask whether this one is really in your way, or whether you like the argument.
+ANSUZ | A god, one of the family that Odin belonged to. | A message is wasted on somebody who is planning a reply. Find out what was said before you decide what was meant.
+RAIDO | A ride, or a journey. The word is still in English, hardly changed. | A journey has a middle, and the middle is where you find out what you forgot. Look after whatever is carrying you.
+KAUNA | Nobody is sure. The Norse name means a sore, and the English one means a torch. | Take it as a sore spot, since that is the better guess for this row. It wants air and a little time, and fewer visits from your finger.
+GEBO | A gift. One old Norse poem says that a gift always looks for another in return. | Look at what has gone back and forth lately, and whether anybody is keeping count. If it is you, stop.
+WUNJO | Joy, the comfortable sort. | It is allowed to be fine. Notice it out loud, preferably to somebody who had a hand in it.
+HAGALAZ | Hail. | It comes down hard, it is not about you, and it stops. Save your repairs until it has finished.
+NAUDIZ | Need, and also being forced. Old Norse and Old English used the same word for both. | A shortage can be a good teacher. Work out which part of this you need and which part you are used to.
+ISAZ | Ice. It is one straight stroke, the simplest rune there is. | Stillness is hard to sit with. You can wait on purpose, which feels quite different from being stuck.
+JERA | A year, and mostly the good part of it, the harvest. It is the same word as our year. | Things have a season, and pulling does not help. Do the job that belongs to this week.
+EIHWAZ | The yew, a tree that can live for more than a thousand years. Which sound the rune stood for is still argued about. | Take the long view for a minute. Would this matter to a tree?
+PERTHO | Nobody knows. People have suggested a dice cup, a pear tree and a chess piece, and there is no proof for any of them. | Here is a rune that admits it. Leave the question open for a day, and see who rushes to close it.
+ALGIZ | Perhaps an elk. The rune stood for a sound that never began a word, so its name is a puzzle. | An elk looks up often and seldom panics. Find out what the noise was before you run from it.
+SOWILO | The sun. | A good light shows the dust as well. Use it while you have it, and be kind about the dust.
+TIWAZ | Tyr, a god who put his hand in a wolf's mouth as a promise, and lost it. Tuesday is his day. | Look at what you promised, and what it is costing. If it is still right, carry on. If it is not, say so to the person concerned.
+BERKANAN | The birch, one of the first trees to grow back on bare ground. | A small start does not need an audience. Give it water and a week.
+EHWAZ | A horse. | Somebody or something is carrying half of this. Agree on the direction, then say thank you.
+MANNAZ | A person, or people altogether. | Everybody in this is a person, the difficult one included. It is quicker to ask them than to guess.
+LAGUZ | Water, or a lake. | You cannot argue with water, but you can learn which way it is going. Rest your arms for a moment and look.
+INGWAZ | Ing, a god or a hero whose people may have named themselves after him. | Something is getting ready where nobody can see it. Finish it before you announce it.
+OTHALA | Land that a family kept and handed on. | Be glad of where you come from, and leave the gate open. An inheritance is for looking after and for passing on.
+DAGAZ | Day. | Whatever went on last night, it is a different day now. What would you do first if you had not already decided?
+
+[YOUNGER]
+FE | Wealth. The Norwegian verse says that it sets a family quarrelling, and that the wolf grows up in the forest. | Money is seldom only about money. If there is a quarrel, look for what it is really about, and buy the lunch.
+UR | In the Icelandic verse it is drizzle: the clouds crying, the hay ruined and the shepherd cross. The Norwegian one has it as waste from bad iron. | It is a nuisance, and nothing worse. Save what can be saved, then have a proper grumble with somebody.
+THURS | A giant. The Icelandic verse has him living in a cliff, married to a giantess. | Somebody is being loud, and you do not have to match them. Cliffs are used to being shouted at.
+OSS | A river mouth in the Norwegian verse, which says that most journeys go that way. In the Icelandic one it is Odin. | You are where the river meets the sea, and that is a place to leave from. Check the tide, and go.
+REID | Riding. The verses say that it is a joy to the rider and hard work for the horse. | Somebody is having a lovely time, and somebody is doing the carrying. Find out which one you are, and swap for a while.
+KAUN | A sore. Both verses are grim about it, because children died of such things. | Something hurts, and it is worth being careful with. Look after it properly once, and then leave it alone.
+HAGALL | Hail, which the verses call the coldest corn. The Icelandic one says that snakes fall ill of it. | You cannot bake anything out of this. Let it melt, and then see what is left to work with.
+NAUD | Need. The Norwegian verse says that it leaves few choices, and that a naked man is cold in the frost. | When there is only one thing to do, at least you can stop deciding. Borrow what you are missing.
+IS | Ice, a wide bridge in the Norwegian verse, which adds that the blind have to be led across. | There is a way over that was not there before, and it will not last. Go carefully, and take somebody's arm.
+AR | A good year. The Norwegian verse remembers Frodi, a king who was generous. | There is enough at the moment. The verse is about what a king did with his share, so do something with yours.
+SOL | The sun. The Icelandic verse calls it the shield of the clouds and the end of the ice. | Something is thawing. Stand where the light is, and do not take the credit for it.
+TYR | Tyr, the god with one hand. The Icelandic verse calls him what the wolf left. | Something was given up so that a promise could be kept. Be proud of it, and do not lose the other hand proving it.
+BJARKAN | A birch twig. The Norwegian verse says that it has the greenest leaves, and then that Loki got away with his lies. | A small green thing is doing well. Leave out the clever trick. You do not need it.
+MADR | A person. The Norwegian verse says that people are made out of dust, and the Icelandic one that they are each other's delight. | Both verses are right. Go and find somebody, and be easy to get on with for an hour.
+LOGR | Water. In the Norwegian verse it falls down a mountain, and in the Icelandic one it is where the fish live. | From underneath it is a crash, and from across the valley it is beautiful. Stand a bit further back.
+YR | The yew, and the bow that was made from it. The Norwegian verse says that it is the greenest tree in winter, and crackles when it burns. | You have kept your leaves while everybody else dropped theirs. That is useful in January. Do not set fire to it to impress people.
+
+[SAXON]
+FEOH | Wealth. The verse says that it is a comfort to everybody, and that everybody should give a good deal of it away. | Be comfortable, then be generous, in that order. The verse thinks somebody important is watching.
+UR | The aurochs. The verse has a proud beast with great horns that fights with them and walks the moors. | You are in the mood for a fight. The verse admires that, but notice that the ox lives by itself.
+THORN | A thorn. The verse says that it is sharp, bad to take hold of, and very hard on anybody who lies down among them. | You can put it down. Being right about the thorn does not make it any softer.
+OS | Perhaps a mouth. The verse says that all speech comes from it, and that it is a comfort to the wise. | Something needs to be said, and you know roughly what. Say the short version.
+RAD | Riding. The verse says that it is easy for somebody indoors, and takes courage on the open road. | Plans are comfortable. Do one real part of it today, however badly, and the rest will change shape.
+CEN | A torch. The verse knows it by its pale, bright flame, burning where fine people sit indoors. | You have been left a light. Take it round to the corner that you have been avoiding.
+GYFU | A gift. The verse says that giving is an honour to whoever gives, and all that some people have to live on. | Give something to somebody who cannot give it back. Then forget about it, which is the difficult half.
+WYNN | Joy. The verse gives it to people who know few troubles and have a good enough house. | Good enough is the interesting part. Look round for what is already good enough, and stop mending it.
+HAEGL | Hail. The verse calls it the whitest of corn, thrown about by the wind until it turns into water. | By the end of its own verse it has melted. Wait for that before you decide how bad it was.
+NYD | Need. The verse says that it weighs on the heart, and that it can be a help to those who listen in time. | There is something useful in the weight. Ask for a hand now, while it is only heavy.
+IS | Ice. The verse finds it cold, slippery and as clear as glass, a floor made by the frost and good to look at. | It is lovely and you could break a wrist. Do both things: look at it, and mind your feet.
+GER | The year, at harvest. The verse says that the earth gives its fruit to rich and poor. | If there is plenty, somebody dug. Find out who, and set a place for them.
+EOH | The yew. The verse has a rough tree, held fast by its roots, that keeps the fire going and is a pleasure to have on your land. | Something plain and steady is holding this up. It may well be you. Thank it, or have a rest.
+PEORTH | Nobody knows. The verse only says that it is play and laughter, where fighting men sit happily together. | You have been handed a game without the rules. Play anyway, with whoever is at the table.
+EOLHX | A sedge, which is a sharp-edged marsh plant. The verse says that it gives a nasty cut to anybody who grabs it. | It is only defending a marsh. If you leave it alone, it will leave you alone.
+SIGEL | The sun. The verse says that sailors always hope for it, until their ship brings them to land. | Hope is good for keeping you going, and no use for steering. Keep a hand on the tiller.
+TIR | A star, or a sign in the sky. The verse says that it keeps its course above the night mists and never fails. | Find the one thing here that has not moved. Judge the rest from there.
+BEORC | It is called a birch, but the verse says that it has no fruit and grows from shoots, which sounds more like a poplar. | You are doing well in a way that nobody has a prize for. Keep growing from the root.
+EH | A horse. The verse says that princes love it, rich men talk about it, and it is always a comfort to the restless. | If you are restless, go somewhere. It does not have to be far, and you do not have to discuss it first.
+MANN | A person. The verse says that a cheerful one is dear to the family, and that everybody lets somebody down in the end. | Somebody has let you down, or it is the other way about. Neither is unusual. Begin with a kind word.
+LAGU | The sea. The verse says that it seems endless if you are in a boat that rocks, and the boat will not answer its bridle. | You do not have to like it. Look at the horizon, hold on to something, and keep going.
+ING | Ing, a hero. The verse says that the East Danes saw him first, and that he went away over the waves with his wagon running after him. | Know when a thing is finished. Then go, and take your wagon with you.
+ETHEL | Home, or family land. The verse says that it is dear to everybody who can live there decently and in comfort. | A home is made of who can come in. Ask one more person round.
+DAEG | Day. The verse says that it is a joy and a hope to rich and poor, and useful to all of them. | It is the same day for everybody, and you have some of it left. Spend a piece of it outside.
+AC | The oak. The verse says that it feeds the pigs on land, and that the sea finds out how good its timber is. | You are more use than you think, in more than one place. Try it on the water.
+AESC | The ash. The verse says that it is very tall, dear to people, and stands firm though many attack it. | You are standing firm, and that is fine. Check now and then that somebody is still pushing.
+YR | Perhaps a bow. The verse only says that it is a joy to princes, looks well on a horse and is good to have on a journey. | You own something good that you are keeping for best. This is best. Use it.
+IOR | Perhaps a beaver, or an eel. The verse calls it a river fish that eats on land and lives happily with water all round it. | It never made up its mind, and it is happy. You can be two things for a while.
+EAR | Perhaps the earth, or the grave. It is the last verse, and it is about how everything ends. | Something is over, and it may have been over for a while. Put it down gently, and let there be a gap before the next thing.

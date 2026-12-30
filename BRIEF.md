@@ -51,6 +51,8 @@ Carved stones, wood and bone, one material for each row. The rune poems side by 
 - **The bags:** 24 stones, 16 wooden pieces and 29 of bone. The Anglo-Saxon row is the 29 runes of its poem.
 - **The Elder row's order** is the one on the Vadstena bracteate. The Kylver stone has two pairs the other way round.
 - **Doubtful names** have a question mark, or say that the meaning is not known.
+- **The title** has a squirrel, after Ratatoskr, and no rune.
+- **The codes.** One opens the manual, and one opens the reading with longer words. 64K in all.
 - **Care.** The League's pages were read before anything was drawn. They name Othala, the life rune, Tyr, the double S, the Wolfsangel and the sunwheel, and say to judge each by where it appears. The last two are not in any of our rows. Every stone shows its name and its place in its row, and there is one of each in a bag, so there is never a double S.
 
 ## First step

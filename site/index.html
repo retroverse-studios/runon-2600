@@ -5,9 +5,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RUNON: a rune toy for the Atari 2600</title>
-<meta name="description" content="A bag of stones with a rune on each. Draw some, or cast them all on a cloth and read the ones that land face up.">
+<meta name="description" content="A bag of stones with a rune on each. Shake it and draw three: how it is, the snag, and something to try.">
 <meta property="og:title" content="RUNON for the Atari 2600">
-<meta property="og:description" content="A bag of stones with a rune on each. Draw some, or cast them all on a cloth and read the ones that land face up.">
+<meta property="og:description" content="A bag of stones with a rune on each. Shake it and draw three: how it is, the snag, and something to try.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://runon-2600.retroverse.studio/">
 <meta property="og:image" content="https://runon-2600.retroverse.studio/img/card.jpg">
@@ -16,21 +16,22 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script>if (/^#\d{9}$/.test(location.hash)) location.replace("report.html" + location.hash);</script>
 </head>
 <body style="--light: #e0a765; --dark: #2e1a0c">
 <header>
   <div class="words">
     <p class="kind">A rune toy for the Atari 2600</p>
     <h1>RUNON</h1>
-    <p class="line">A bag of stones with a rune on each. Draw some, or cast them all on a cloth and read the ones that land face up.</p>
-    <p class="state">There is a plan and no cartridge yet. Drawing every rune clearly comes first.</p>
-    <p class="act"><button class="go" id="lift" type="button" aria-pressed="false">Lift the sheet</button><a href="https://github.com/retroverse-studios/runon-2600/blob/main/JOURNAL.md">Watch it being made</a></p>
+    <p class="line">A bag of stones with a rune on each. Shake it and draw three: how it is, the snag, and something to try.</p>
+    <p class="state">The cartridge draws three stones, reads them, and sends them to a phone. There is <a href="manual.html">a manual</a>, with all 69 runes in it.</p>
+    <p class="act"><button class="go" id="lift" type="button" aria-pressed="false">Lift the sheet</button><a href="journal.html">Watch it being made</a><a href="report.html">Readings</a></p>
   </div>
   <div class="stand" id="stand"><img class="under" src="img/runon.webp" width="520" height="1090" alt="Painting: an old penny arcade machine, lit from inside"><img class="sheet" src="img/sheet.webp" width="520" height="1090" alt=""></div>
 </header>
 <main>
   <section class="about">
-    <div><h2>Three bags</h2><p>Choose the Elder Futhark, the Younger Futhark that the Vikings used, or the Anglo-Saxon runes. Each bag will have words of its own.</p></div>
+    <div><h2>Three bags</h2><p>Choose the Elder Futhark, the Younger Futhark that the Vikings used, or the Anglo-Saxon runes. Each bag has words of its own.</p></div>
     <div><h2>Letters</h2><p>Runes were letters, and people wrote with them. Reading them for yourself, as people do now, is mostly modern.</p></div>
     <div><h2>What these are not</h2><p>Hate groups misuse some runes. RUNON does not. A rune is always shown with its name and its place in its row, and none is used as an emblem.</p></div>
   </section>
@@ -50,7 +51,7 @@
 </main>
 <footer>
   <p>It is for fun. There is no scientific evidence that it tells you anything, and nothing here predicts anything.</p>
-  <p>RUNON is Michael Borck’s idea, made with the help of generative AI models, the paintings here included. <a href="https://github.com/retroverse-studios/runon-2600/blob/main/AI-USE.md">How AI was used</a> says which parts. It is free, and <a href="https://github.com/retroverse-studios/runon-2600">the code is open</a>.</p>
+  <p>RUNON is Michael Borck’s idea, made with the help of generative AI models, the paintings here included. <a href="ai-use.html">How AI was used</a> says which parts. It is free, and <a href="https://github.com/retroverse-studios/runon-2600">the code is open</a>.</p>
   <p>From <a href="https://2600.retroverse.studio/">RetroVerse 2600</a>. Not made or endorsed by Atari.</p>
 </footer>
 <script src="sheet.js"></script>

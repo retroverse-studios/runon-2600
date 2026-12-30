@@ -10,13 +10,14 @@ carve0-2.inc slices 5 to 7: a stone with a rune cut in it, in each of the three 
 words0-4.inc slices 8 to 12: the readings
 tables.inc   what the program looks up
 colours.inc  the colour of each line of the picture, in the fixed slice
+qr_*.inc     the QR code's tables, from tools/qr.py
 """
 import os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from font import cells  # noqa: E402
 from ink import DOES, TELLS, does  # noqa: E402
-import runes  # noqa: E402
+import qr, runes  # noqa: E402, E401
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 IN_SLICE = 42                       # blocks of 48 bytes in a slice
@@ -53,8 +54,9 @@ PAGES = [
     ("READ2", [(2, 0xE2, GREEN), (0xE0, 0xE1, TELLS), (0xE3, 0xE4, TELLS), (0xE5, 0xE6, TELLS), "FIRE: ALL THREE"]),
     ("AGAIN0", [(0, 0xE2, BLUE), (0xE0, 0xE1, TELLS), (0xE3, 0xE4, TELLS), (0xE5, 0xE6, TELLS), "LEFT, RIGHT: THE OTHERS"]),
     ("AGAIN1", [(1, 0xE2, ORANGE), (0xE0, 0xE1, TELLS), (0xE3, 0xE4, TELLS), (0xE5, 0xE6, TELLS), "LEFT, RIGHT: THE OTHERS"]),
-    ("ALL", [(0xF0, 0xF1, BLUE), (0xF2, 0xF3, ORANGE), (0xF4, 0xF5, GREEN), "LEFT, RIGHT: READ ONE", "FIRE: PICK A BAG"]),
+    ("ALL", [(0xF0, 0xF1, BLUE), (0xF2, 0xF3, ORANGE), (0xF4, 0xF5, GREEN), "LEFT, RIGHT: READ ONE", "FIRE: GO ON"]),
 ]
+PAGES += [(f"END{i}", PAGES[-1][1][:3] + ["THAT IS YOUR READING.", f"< {t} >"]) for i, t in enumerate(("SEND TO MY PHONE", "READ IT AGAIN", "PICK A NEW BAG"))]
 
 
 def centred(text):
@@ -246,6 +248,7 @@ def main(out):
         t += f"By48{h}\n" + "".join(f"        .byte {op}($F000+{i * 48})\n" for i in range(IN_SLICE))
     put("tables.inc", t)
     put("colours.inc", "".join(f"Colour{r}\n" + bytes_(colours(r)) for r in range(3)))
+    qr.tables(out)
     put("sizes.inc", f"LINES = {LINES}\nROWS = {ROWS}\nRUNE_AT = {RUNE_AT}\nRUNE_ROWS = {RUNE_ROWS}\nFINE_TOP = {FINE_TOP}\nIN_SLICE = {IN_SLICE}\n")
 
 

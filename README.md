@@ -15,13 +15,13 @@ Build it, then open `build/runon.bin` in [Stella](https://stella-emu.github.io/)
     make
     stella -bs 3E build/runon.bin
 
-The arrow keys are the stick and the space bar is fire. Left and right choose a bag, and fire takes it. Hold fire to shake the bag, and let go to draw a stone. When all three are out, left and right go back to any of them. F2 is RESET.
+The arrow keys are the stick and the space bar is fire. Left and right choose a bag, and fire takes it. Hold fire to shake the bag, and let go to draw a stone. When all three are out, left and right go back to any of them, and fire goes on to a QR code that opens the reading on a phone, with more about each rune. Down on the title is how it works, and down again is a code for [the manual](MANUAL.md). F2 is RESET.
 
 Three stones, one at a time, because of Tacitus. In about 98 AD he wrote that people in Germany cut signs on strips of wood, threw them on a white cloth, and picked up three, one after another. Nobody can say whether the signs were runes.
 
 ## How it is built
 
-A 32K cartridge of the 3E kind, on the studio's lab kit, which is copied into `kit/`. It needs [dasm](https://dasm-assembler.github.io/) and Python 3. The cloth is kept in two banks of the cartridge's RAM: one is drawn while the other is shown, and showing them in turn shakes the bag. `tools/runes.py` has the strokes of all 69 runes, `words/readings.txt` has the 207 readings, and `make sheet` draws every rune on one sheet. `make test` plays the cartridge and checks it.
+A 64K cartridge of the 3E kind, on the studio's lab kit, which is copied into `kit/`. It needs [dasm](https://dasm-assembler.github.io/) and Python 3. The cloth is kept in two banks of the cartridge's RAM: one is drawn while the other is shown, and showing them in turn shakes the bag. `tools/runes.py` has the strokes of all 69 runes, `words/readings.txt` has the 207 readings, and `make sheet` draws every rune on one sheet. `words/runes.txt` has the longer words for the report page and the manual. `make test` plays the cartridge and checks it.
 
 ## What these are not
 
@@ -33,7 +33,7 @@ RUNON is one of the Fortune Machines, with [NUMERON](https://github.com/retrover
 
 ## The page
 
-`site/` is the page. It is written by `tools/soon.py` in [fortune-machines](https://github.com/retroverse-studios/fortune-machines), so change it there.
+`site/` is the page. `index.html` is written by `tools/soon.py` in [fortune-machines](https://github.com/retroverse-studios/fortune-machines), so change it there. `report.html` is the page that a reading's code opens, and keeps readings in the visitor's own browser. `make site` makes the manual's tables and the pages of the documents.
 
 ## Who made this, and how
 

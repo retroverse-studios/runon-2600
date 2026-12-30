@@ -1,0 +1,10 @@
+{
+  "repo": "https://github.com/retroverse-studios/runon-2600",
+  "pages": [
+    { "from": "MANUAL.md", "to": "manual.html", "toc": 2, "pdf": true,
+      "description": "The manual for RUNON, a rune toy for the Atari 2600: how to draw three stones, all 69 runes with their names and what their old verses say, and where it comes from." },
+    { "from": "AI-USE.md", "to": "ai-use.html" },
+    { "from": "JOURNAL.md", "to": "journal.html" },
+    { "from": "BRIEF.md", "to": "brief.html" }
+  ]
+}

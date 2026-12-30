@@ -9,26 +9,48 @@ DASM_INC := $(shell dirname $$(dirname $$(readlink -f $$(which dasm))))/machines
 PY       := python3
 SRC      := $(wildcard src/*.asm src/*.inc $(KIT)/src/*.inc)
 
-all: $(ROM)
+all: $(ROM) site/report/data.js
+
+# the words of the page that the QR code opens
+site/report/data.js: tools/web_data.py tools/data.py tools/runes.py tools/qr.py words/readings.txt words/runes.txt
+	$(PY) tools/web_data.py
 
 $(GEN)/font.inc: tools/font.py $(KIT)/tools/make_font.py
 	@mkdir -p $(GEN)
 	$(PY) tools/font.py $@
-$(GEN)/tables.inc: tools/data.py tools/runes.py tools/font.py tools/ink.py words/readings.txt
+$(GEN)/tables.inc: tools/data.py tools/runes.py tools/font.py tools/ink.py tools/qr.py words/readings.txt
 	@mkdir -p $(GEN)
 	$(PY) tools/data.py $(GEN)
 
-$(ROM): $(SRC) $(GEN)/font.inc $(GEN)/tables.inc
+$(GEN)/title_say.inc: tools/title.py tools/data.py tools/font.py tools/ink.py
+	@mkdir -p $(GEN)
+	$(PY) tools/title.py $(GEN)
+$(GEN)/how_pic.inc: tools/how.py tools/font.py tools/qr.py words/how.txt
+	@mkdir -p $(GEN)
+	$(PY) tools/how.py $@
+
+$(ROM): $(SRC) $(GEN)/font.inc $(GEN)/tables.inc $(GEN)/title_say.inc $(GEN)/how_pic.inc
 	dasm src/main.asm -Isrc -I$(KIT)/src -I$(GEN) -I$(DASM_INC) -f3 -v0 -o$@ -lbuild/$(NAME).lst -sbuild/$(NAME).sym
-	@size=$$(wc -c < $@); if [ $$size -ne 32768 ]; then echo "FAIL: ROM is $$size bytes, not 32768"; exit 1; fi
+	@size=$$(wc -c < $@); if [ $$size -ne 65536 ]; then echo "FAIL: ROM is $$size bytes, not 65536"; exit 1; fi
 
 # all 69 runes at both sizes, to look at
 sheet:
 	$(PY) tools/runes.py build/runes.png
 
-test: $(ROM)
+test: $(ROM) site/report/data.js
 	$(PY) $(KIT)/tools/vendor.py --check .
+	node tests/test_report.mjs
+	$(PY) tests/test_title.py
+	$(PY) tests/test_how.py
+	$(PY) tests/test_ink.py
 	$(PY) tests/test_game.py
 
-.PHONY: all test sheet
+# The manual's tables, and the pages made from the documents. Needs Node, pandoc, Chrome and the studio's landing-kit
+# beside this folder.
+site: site/report/data.js
+	$(PY) tools/manual.py
+	node ../landing-kit/pages.mjs
+	node ../landing-kit/pages.mjs check
+
+.PHONY: all test sheet site
 .DELETE_ON_ERROR:

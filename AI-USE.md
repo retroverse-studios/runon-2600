@@ -1,18 +1,21 @@
 # How AI was used
 
-RUNON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-31: a brief, a page, and a first cartridge.
+RUNON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-31: a brief, a page, a cartridge that gives a whole reading and sends it to a phone, and a manual.
 
 ## What generative AI models did
 
 - **The brief.** Looked up the history, suggested the name and how it could work on the console, and wrote [`BRIEF.md`](BRIEF.md).
 - **The cartridge.** Drew the 69 runes as strokes, wrote the 207 readings, the 6502 assembly code, the Python programs that make its pictures and tables, and the sounds.
+- **The title.** Drew the squirrel in the bag, in code, and wrote the page about how it works.
+- **The QR code and the page it opens.** Wrote the code that draws the QR code on the console, and the page with the longer reading: its design, its script, and a paragraph for each of the 69 runes.
+- **The manual.** Wrote it, checked its history against what could be found, and took its pictures from the cartridge in an emulator.
 - **The tests.** Wrote the program that plays the cartridge and checks it.
 - **The page.** Wrote the words, the HTML, the styles and the script. An image model painted the cabinet and the dust sheets, from descriptions that a language model wrote.
 - **The documents.** Wrote the README, the journal and this page.
 
 ## What I did
 
-I asked what could follow NUMERON, ASTRON and ARCANON, named runes as one of them, and asked for a brief. I agreed to the name. I asked for every one to work on the Atari 2600, and for all three rows of runes to be in this one. When BIORON was finished I said to start it.
+I asked what could follow NUMERON, ASTRON and ARCANON, named runes as one of them, and asked for a brief. I agreed to the name. I asked for every one to work on the Atari 2600, and for all three rows of runes to be in this one. When BIORON was finished I said to start it. I looked at the first cartridge, and asked for a title, a page about how it works, and QR codes for the manual and for a longer reading.
 
 I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.
 
@@ -24,8 +27,9 @@ The fonts on the page are Limelight, by Eben Sorkin, and Alegreya Sans, by Juan 
 
 - I will play it in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600, early in the build and again when it is finished. I plan to try it on an UnoCart and a Wi-Fi cartridge too.
 - I check the work by playing it. I do not review the code line by line; the automated checks below do that job.
-- A program plays the cartridge with the joystick, in an emulator of the console's processor that counts every cycle. It draws every one of the 69 runes in each of the three places, and compares the stones, the runes and the words with what they should be. It checks that a stone that is out does not come again, and that every stone in the bag is as likely as the others. It also presses buttons at random, and checks that every frame has the right number of lines.
-- The page was opened by a program at four screen sizes. It lifted the sheet and looked for errors.
+- A program plays the cartridge with the joystick, in an emulator of the console's processor that counts every cycle. It draws every one of the 69 runes in each of the three places, and compares the stones, the runes and the words with what they should be. It checks that a stone that is out does not come again, and that every stone in the bag is as likely as the others. It goes in and out of the title, the page about how it works and the QR code, and compares every dot and colour of those with the drawings they came from. It also presses buttons at random, and checks that every frame has the right number of lines.
+- It compares the QR code with one made in Python, square by square, for every hand of stones it draws, and a separate program read one off a picture of the screen. Another test compares the report page's stones and words with the cartridge's for 3,000 readings, and feeds the page broken links and files.
+- The pages were opened by a program at several screen sizes. It lifted the sheet, used the report's buttons and looked for errors.
 
 Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/runon-2600/issues) or send a pull request.
 

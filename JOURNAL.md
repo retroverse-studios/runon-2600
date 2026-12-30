@@ -14,3 +14,12 @@
 - **A fortune first.** ESPERON taught that: Michael played its board game and asked where the fortune was. So the first thing made here is a whole reading. Hold fire and the bag rattles, let go and a stone comes out, and its rune is cut while you watch.
 - **The words.** 207 readings, three for each rune. The Elder row has no poem, so its words come from the names alone. The other two rows' come from their verses. Where nobody knows what a name means, the cartridge says so.
 - **What the tests found.** The stick went to the wrong stone from the last page, two pages had each other's heading, and a few frames were a line too long. All three are mended.
+
+**A title, how it works, and two codes, 2026-12-31.** Michael liked the first cartridge. He asked who the Anti-Defamation League are, and for a title screen, a page about how it works, and a QR code: for the manual, for a longer reading, or for both? Both, as on the other seven.
+
+- **The title.** No rune can be on it by itself, by the rule about care, so what should be? A squirrel. In the Norse stories Ratatoskr runs up and down the great ash tree with messages, so here it looks after the bag. It blinks, ducks inside, and holds up a stone with nothing on it. The name is in the colours of the northern lights.
+- **How it works.** The same page as on every machine, with the manual's code behind it.
+- **The longer reading.** Each stone gets a page's worth: what its name meant, what its old verse says, what to do with it, and where it is in its row. The verses are told in our own words. The page also takes stones of your own.
+- **The code** holds nine digits: three by chance and two for each stone.
+- **The manual,** because the code on the page about how it works has to open something. It has all 69 runes, where they come from, and a plain paragraph on who misuses them.
+- **Bigger.** 64K now, because the title is six whole pictures. RESET goes to the title, and so do two minutes of nothing before the first stone.

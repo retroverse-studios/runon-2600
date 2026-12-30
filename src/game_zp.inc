@@ -18,10 +18,14 @@ set     ds 1                    ; which bag: 0 Elder, 1 Younger, 2 Anglo-Saxon
 drawn   ds 1                    ; how many stones are out of it, 0 to 3
 at      ds 1                    ; the stone being drawn, or read
 stone   ds 3                    ; which runes they are, 0 to 68
-form    ds 3                    ; and their shapes
+front   ds 1                    ; the bank of the cloth on show: 0 for none yet
+zc      ds 5                    ; the colour of each line of words
+idle    ds 1                    ; how long nobody has touched it: 64 frames each
+
+; From here on the title and the QR code have variables of their own in the same places.
+form    ds 3                    ; the shapes of the stones' runes
 
 ; The cloth. Two banks of RAM hold it, and the one not shown is drawn a row at a time.
-front   ds 1                    ; the bank on show: 0 for none yet
 back    ds 1                    ; and the one being drawn
 kind    ds 3                    ; what is in each place:
 K_NONE  = 0
@@ -44,4 +48,14 @@ glow    ds 2                    ; the colour of each line of the cloth
 ; The words: five lines, drawn half a line at a time.
 page    ds 1
 halves  ds 1                    ; halves still to draw
-zc      ds 5                    ; the colour of each line
+
+; The QR code's. It is a room by itself, and all it must keep is what comes before `form`.
+qec     = form                  ; 26: the correction bytes; before that, the reading's digits
+qstep   = qec+26                ; what to do next
+qi      = qstep+1               ; how far it has got
+qready  = qi+1                  ; 1: there is a code to show
+qk      = qready+1              ; the byte of the message
+qb      = qk+1                  ; and its bits, as they go
+qmask   = qb+1                  ; the dots of a byte to turn over
+qv      = qmask+1               ; 8: the bytes that change
+        ds qv+8-*

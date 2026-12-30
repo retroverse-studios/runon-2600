@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your reading: RUNON for the Atari 2600</title>
+<meta name="description" content="A rune reading from the RUNON cartridge: your three stones, what each rune was called and what its old verse says, and what to do with it. Save it, print it, or keep a shelf of them in your browser.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="docs.css">
+<link rel="stylesheet" href="report/report.css">
+<script type="module" src="report/report.js"></script>
+</head>
+<body class="page-report" style="--light: #e0a765; --dark: #2e1a0c">
+<nav class="bar">
+  <a class="brand" href="./">RUNON</a>
+  <a href="report.html" aria-current="page">Readings</a>
+  <a href="manual.html">Manual</a>
+  <a href="ai-use.html">How made</a>
+</nav>
+<main>
+<noscript><p class="notice">This page needs JavaScript to look up the reading.</p></noscript>
+<p id="notice" class="notice" role="status" hidden></p>
+
+<article id="report" hidden>
+  <h1 id="title" tabindex="-1"></h1>
+  <p id="bag" class="lead"></p>
+  <div id="parts"></div>
+  <section class="all">
+    <h2>Put them together</h2>
+    <p>Read the three lines one after another, as if they were about your question. The first says where you are standing, the second what is in the way, and the third is one small thing to do.</p>
+    <p>If a line fits, ask yourself what made you think so. If one of them annoys you, that is worth a minute too. If one means nothing, leave it out. Nobody is keeping score, and the stones do not mind.</p>
+  </section>
+  <section class="all">
+    <h2 id="rowname"></h2>
+    <p id="about"></p>
+    <ol id="row"></ol>
+  </section>
+  <form id="keep">
+    <label class="wide" for="asked">What did you ask?</label>
+    <input id="asked" maxlength="140" autocomplete="off" placeholder="Only if you want to write it down">
+    <button class="go" id="save">Save</button>
+    <button type="button" id="print">Print</button>
+    <p class="small wide">Your question is kept in this browser, on this device, and nowhere else.</p>
+  </form>
+</article>
+
+<section id="howto">
+  <h1>Your readings</h1>
+  <p>At the end of a reading on the cartridge, choose SEND TO MY PHONE. It draws a code, and a phone’s camera opens it on this page.</p>
+</section>
+
+<section id="make">
+  <h2>Use stones of your own</h2>
+  <p>If you have a bag of runes, or some pebbles and a pen, draw three without looking, one at a time. Then say here what they were.</p>
+  <form id="lay">
+    <label for="which">Which row?</label>
+    <select id="which"></select>
+    <div id="three"></div>
+    <button class="go">Read them</button>
+  </form>
+</section>
+
+<section id="letters">
+  <h2>What these are, and are not</h2>
+  <p>Runes were letters, and people used them to write names on combs, swords and stones. Reading them for yourself, as this does, is mostly modern.</p>
+  <p>Hate groups have taken up some of them as badges. RUNON does not use them that way. Here every rune is shown with its name and its place in its row.</p>
+</section>
+
+<section id="private">
+  <h2>Private, unless you share it</h2>
+  <p>No server gets your reading. Your stones are in the part of the link after the #, and a browser keeps that part to itself.</p>
+  <p id="sharing" hidden>If you want to share it, send somebody the link. The stones are scrambled in it, so nobody reads them at a glance, but whoever has the link can open it. Your question is never in it.</p>
+  <p id="copying" hidden><button type="button" id="copy">Copy the link</button> <span id="copied" role="status"></span></p>
+</section>
+
+<section id="shelf">
+  <h2>Saved here</h2>
+  <p id="none">Nothing saved yet.</p>
+  <ul id="list"></ul>
+  <p class="small">If you clear the browser’s data they go too, so keep an archive.</p>
+  <p class="act"><button type="button" id="export">Save an archive</button> <button type="button" id="import">Load an archive</button></p>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+</section>
+
+</main>
+<footer>
+  <p>It is for fun. There is no scientific evidence that it tells you anything, and nothing here predicts anything.</p>
+  <p>RUNON is made by <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> with the help of generative AI models: <a href="ai-use.html">how AI was used</a>.</p>
+  <p>Not made or endorsed by Atari.</p>
+</footer>
+</body>
+</html>

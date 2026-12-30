@@ -1,0 +1,13 @@
+# The page behind DOWN on the title. A blank line ends a part: its first line is the heading.
+# All the Fortune Machines have the same three headings, in the same colours.
+WHAT YOU DO
+ASK SOMETHING. SHAKE THE
+BAG. DRAW THREE STONES.
+
+WHAT IT DOES
+NAMES EACH RUNE, AND SAYS
+WHAT IT MIGHT TELL YOU.
+
+WHAT IT IS FOR
+FUN. THE STONES DO NOT
+KNOW. YOU MIGHT.
