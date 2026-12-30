@@ -245,7 +245,7 @@ These are the 29 of the Old English poem, in its order.
 
 ## About this cartridge
 
-RUNON is made by RetroVerse Studios with the help of generative AI models, under the direction of Michael Borck. The models wrote the program, its tests, the words and this manual, drew the title picture, and painted the cabinet on the web page. Michael chose this machine to be built, looked at the first cartridge, and asked for the title, the page about how it works and the two codes. [How AI was used](https://runon-2600.retroverse.studio/ai-use.html) has more.
+RUNON is made by RetroVerse Studios with the help of generative AI models, under the direction of Michael Borck. The models wrote the program, its tests, the words and this manual, drew the title picture, and painted the box and the cabinet on the web page. Michael chose this machine to be built, looked at the first cartridge, and asked for the title, the page about how it works and the two codes. [How AI was used](https://runon-2600.retroverse.studio/ai-use.html) has more.
 
 Michael checks the work by playing it, and does not review the code line by line. Automated checks do that job: they draw every stone in every place and compare the picture, the words and the code with the tables they came from.
 

@@ -23,3 +23,8 @@
 - **The code** holds nine digits: three by chance and two for each stone.
 - **The manual,** because the code on the page about how it works has to open something. It has all 69 runes, where they come from, and a plain paragraph on who misuses them.
 - **Bigger.** 64K now, because the title is six whole pictures. RESET goes to the title, and so do two minutes of nothing before the first stone.
+
+**A box, labels and a poster, 2026-12-31.** Michael was happy with the squirrel, so it is on the box, painted, with the same northern lights.
+
+- **Nothing cut in the stones.** The image model was told not to write on the pebbles, and it left them blank. The pieces down the side of the box are the cartridge's own stone, wood and bone, and they are blank too. The only runes on the box are in the pictures of the screen on the back, with their names under them.
+- **The poster** has all three rows, with each rune's name, number, letter and meaning, how to do it with pebbles and a sock, and two lines on who misuses them. The Younger row has 16, which left a gap the right size for the squirrel.

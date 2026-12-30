@@ -4,7 +4,7 @@ A rune toy for the Atari 2600. Choose a bag of stones: the Elder Futhark, the Yo
 
 **[Its page](https://runon-2600.retroverse.studio/)**, where the machine is still under a dust sheet.
 
-**Status, 2026-12-31:** a first cartridge that can be played. Choose a bag, shake it, and draw three stones: how it is, the snag, and something to try. A title screen, a page on how it works and a code for a phone are to come. It began with a [brief](BRIEF.md), and the [journal](JOURNAL.md) tells how it goes.
+**Status, 2026-12-31:** a cartridge that can be played from start to finish. Choose a bag, shake it, and draw three stones: how it is, the snag, and something to try. It has a title screen, a page on how it works, and a code that sends the reading to a phone. There is a [manual](MANUAL.md), and [a box, labels and a poster to print](https://runon-2600.retroverse.studio/print.html). A page that plays it is to come. It began with a [brief](BRIEF.md), and the [journal](JOURNAL.md) tells how it goes.
 
 The draw will be fair. Runes were letters. Reading them for yourself, as people do now, is mostly modern, and the pages here will say so. It is for fun: there is no scientific evidence that it tells anybody anything, and nothing here predicts anything.
 
@@ -29,11 +29,11 @@ Runes are letters that belong to history, and hate groups misuse some of them. T
 
 ## The family
 
-RUNON is one of the Fortune Machines, with [NUMERON](https://github.com/retroverse-studios/numeron-2600), [ASTRON](https://github.com/retroverse-studios/astron-2600), [ARCANON](https://github.com/retroverse-studios/arcanon-2600) [HEXON](https://github.com/retroverse-studios/hexon-2600), [ESPERON](https://github.com/retroverse-studios/esperon-2600), [SABLON](https://github.com/retroverse-studios/sablon-2600) and [BIORON](https://github.com/retroverse-studios/bioron-2600), which are finished. This is the last of the eight.
+RUNON is one of the Fortune Machines, with [NUMERON](https://github.com/retroverse-studios/numeron-2600), [ASTRON](https://github.com/retroverse-studios/astron-2600), [ARCANON](https://github.com/retroverse-studios/arcanon-2600), [HEXON](https://github.com/retroverse-studios/hexon-2600), [ESPERON](https://github.com/retroverse-studios/esperon-2600), [SABLON](https://github.com/retroverse-studios/sablon-2600) and [BIORON](https://github.com/retroverse-studios/bioron-2600), which are finished. This is the last of the eight.
 
 ## The page
 
-`site/` is the page. `index.html` is written by `tools/soon.py` in [fortune-machines](https://github.com/retroverse-studios/fortune-machines), so change it there. `report.html` is the page that a reading's code opens, and keeps readings in the visitor's own browser. `make site` makes the manual's tables and the pages of the documents.
+`site/` is the page. `index.html` is written by `tools/soon.py` in [fortune-machines](https://github.com/retroverse-studios/fortune-machines), so change it there. `report.html` is the page that a reading's code opens, and keeps readings in the visitor's own browser. `make site` makes the manual's tables, the things to print and the pages of the documents. [`art/`](art/README.md) has the painting on the box, and the words that asked for it.
 
 ## Who made this, and how
 
