@@ -1,12 +1,27 @@
 # RUNON
 
-A rune toy for the Atari 2600. Choose a bag of stones: the Elder Futhark, the Younger Futhark of the Vikings, or the Anglo-Saxon runes. Draw some, or cast them all on a cloth.
+A rune toy for the Atari 2600. Choose a bag of stones: the Elder Futhark, the Younger Futhark of the Vikings, or the Anglo-Saxon runes. Shake it, and draw three.
 
 **[Its page](https://runon-2600.retroverse.studio/)**, where the machine is still under a dust sheet.
 
-**Status, 2026-12-26:** an idea with a [brief](BRIEF.md). There is no cartridge yet. The [journal](JOURNAL.md) tells how it goes.
+**Status, 2026-12-31:** a first cartridge that can be played. Choose a bag, shake it, and draw three stones: how it is, the snag, and something to try. A title screen, a page on how it works and a code for a phone are to come. It began with a [brief](BRIEF.md), and the [journal](JOURNAL.md) tells how it goes.
 
 The draw will be fair. Runes were letters. Reading them for yourself, as people do now, is mostly modern, and the pages here will say so. It is for fun: there is no scientific evidence that it tells anybody anything, and nothing here predicts anything.
+
+## Playing it
+
+Build it, then open `build/runon.bin` in [Stella](https://stella-emu.github.io/):
+
+    make
+    stella -bs 3E build/runon.bin
+
+The arrow keys are the stick and the space bar is fire. Left and right choose a bag, and fire takes it. Hold fire to shake the bag, and let go to draw a stone. When all three are out, left and right go back to any of them. F2 is RESET.
+
+Three stones, one at a time, because of Tacitus. In about 98 AD he wrote that people in Germany cut signs on strips of wood, threw them on a white cloth, and picked up three, one after another. Nobody can say whether the signs were runes.
+
+## How it is built
+
+A 32K cartridge of the 3E kind, on the studio's lab kit, which is copied into `kit/`. It needs [dasm](https://dasm-assembler.github.io/) and Python 3. The cloth is kept in two banks of the cartridge's RAM: one is drawn while the other is shown, and showing them in turn shakes the bag. `tools/runes.py` has the strokes of all 69 runes, `words/readings.txt` has the 207 readings, and `make sheet` draws every rune on one sheet. `make test` plays the cartridge and checks it.
 
 ## What these are not
 
@@ -14,7 +29,7 @@ Runes are letters that belong to history, and hate groups misuse some of them. T
 
 ## The family
 
-RUNON is one of the Fortune Machines, with [NUMERON](https://github.com/retroverse-studios/numeron-2600), [ASTRON](https://github.com/retroverse-studios/astron-2600), [ARCANON](https://github.com/retroverse-studios/arcanon-2600) and [HEXON](https://github.com/retroverse-studios/hexon-2600), which can be played now. [ESPERON](https://github.com/retroverse-studios/esperon-2600), [SABLON](https://github.com/retroverse-studios/sablon-2600) and [BIORON](https://github.com/retroverse-studios/bioron-2600) are planned with it.
+RUNON is one of the Fortune Machines, with [NUMERON](https://github.com/retroverse-studios/numeron-2600), [ASTRON](https://github.com/retroverse-studios/astron-2600), [ARCANON](https://github.com/retroverse-studios/arcanon-2600) [HEXON](https://github.com/retroverse-studios/hexon-2600), [ESPERON](https://github.com/retroverse-studios/esperon-2600), [SABLON](https://github.com/retroverse-studios/sablon-2600) and [BIORON](https://github.com/retroverse-studios/bioron-2600), which are finished. This is the last of the eight.
 
 ## The page
 
@@ -26,4 +41,4 @@ RUNON is made with the help of generative AI models, under the direction of Mich
 
 ## Licence
 
-MIT. See [`LICENSE`](LICENSE).
+The code and the cartridge are under the MIT licence ([`LICENSE`](LICENSE)). The words, pictures and documents are under CC BY-NC-SA 4.0 ([`LICENSE-DOCS`](LICENSE-DOCS)).
