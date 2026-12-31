@@ -10,13 +10,14 @@ RUNON is made with the help of generative AI models. This page says what they di
 - **The QR code and the page it opens.** Wrote the code that draws the QR code on the console, and the page with the longer reading: its design, its script, and a paragraph for each of the 69 runes.
 - **The manual.** Wrote it, checked its history against what could be found, and took its pictures from the cartridge in an emulator.
 - **The box, the labels and the poster.** An image model painted the squirrel on the box, from a description that a language model wrote, and the language model picked it out of eight. [`art/README.md`](art/README.md) has the words. Programs set the lettering, and draw the poster of all 69 runes from the cartridge's own strokes.
+- **The trailer.** Wrote its story and chose its shots. Models made its three paintings, its music and its voice. The cartridge in it is the real one, played by a program.
 - **The tests.** Wrote the program that plays the cartridge and checks it.
 - **The page.** Wrote the words, the HTML, the styles and the script. An image model painted the cabinet, from descriptions that a language model wrote.
 - **The documents.** Wrote the README, the journal and this page.
 
 ## What I did
 
-I asked what could follow NUMERON, ASTRON and ARCANON, named runes as one of them, and asked for a brief. I agreed to the name. I asked for every one to work on the Atari 2600, and for all three rows of runes to be in this one. When BIORON was finished I said to start it. I looked at the first cartridge, and asked for a title, a page about how it works, and QR codes for the manual and for a longer reading. I said yes to the squirrel, and to a box, labels and a poster, and asked for the dust sheet to come off.
+I asked what could follow NUMERON, ASTRON and ARCANON, named runes as one of them, and asked for a brief. I agreed to the name. I asked for every one to work on the Atari 2600, and for all three rows of runes to be in this one. When BIORON was finished I said to start it. I looked at the first cartridge, and asked for a title, a page about how it works, and QR codes for the manual and for a longer reading. I said yes to the squirrel, and to a box, labels and a poster, asked for the dust sheet to come off, and said yes to a trailer.
 
 I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.
 
