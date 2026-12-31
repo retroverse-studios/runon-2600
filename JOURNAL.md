@@ -46,3 +46,5 @@
 **The report page leads on to the big version, 2026-12-31.** A reading that is open there goes with the link, after the #.
 
 **A mistake in the book, put right 2026-12-31.** Gyda's stick from Bergen says that he should *go* home, and the book had *come* home. It turned up when the stick was looked up in a list of all the inscriptions, for the map in the big RUNON.
+
+**Read by a person, 2026-12-31.** Michael read pages 69 and 70 of the book, about how runes have been misused, and said that they read fine.

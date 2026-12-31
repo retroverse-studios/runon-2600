@@ -18,7 +18,7 @@ RUNON is made with the help of generative AI models. This page says what they di
 
 ## What I did
 
-I asked what could follow NUMERON, ASTRON and ARCANON, named runes as one of them, and asked for a brief. I agreed to the name. I asked for every one to work on the Atari 2600, and for all three rows of runes to be in this one. When BIORON was finished I said to start it. I looked at the first cartridge, and asked for a title, a page about how it works, and QR codes for the manual and for a longer reading. I said yes to the squirrel, and to a box, labels and a poster, asked for the dust sheet to come off, and said yes to a trailer. I watched it and said yes to publishing it. I like the tree and its squirrel, and asked for them to stay our own. I said yes to a book for beginners.
+I asked what could follow NUMERON, ASTRON and ARCANON, named runes as one of them, and asked for a brief. I agreed to the name. I asked for every one to work on the Atari 2600, and for all three rows of runes to be in this one. When BIORON was finished I said to start it. I looked at the first cartridge, and asked for a title, a page about how it works, and QR codes for the manual and for a longer reading. I said yes to the squirrel, and to a box, labels and a poster, asked for the dust sheet to come off, and said yes to a trailer. I watched it and said yes to publishing it. I like the tree and its squirrel, and asked for them to stay our own. I said yes to a book for beginners. I read the two pages of the book about how runes have been misused (69 and 70).
 
 I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.
 
