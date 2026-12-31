@@ -28,3 +28,5 @@
 
 - **Nothing cut in the stones.** The image model was told not to write on the pebbles, and it left them blank. The pieces down the side of the box are the cartridge's own stone, wood and bone, and they are blank too. The only runes on the box are in the pictures of the screen on the back, with their names under them.
 - **The poster** has all three rows, with each rune's name, number, letter and meaning, how to do it with pebbles and a sock, and two lines on who misuses them. The Younger row has 16, which left a gap the right size for the squirrel.
+
+**The sheet comes off, 2026-12-31.** Michael said yes, so the page plays the cartridge. The big button says "Hold, and let go", because that is how a stone comes out. All 69 runes are on the page in their three rows, each with its name, number, letter and meaning, and one row is open at a time. RUNON was the last machine under a sheet. All eight in the arcade are lit.

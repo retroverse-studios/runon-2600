@@ -2,15 +2,15 @@
 
 A rune toy for the Atari 2600. Choose a bag of stones: the Elder Futhark, the Younger Futhark of the Vikings, or the Anglo-Saxon runes. Shake it, and draw three.
 
-**[Its page](https://runon-2600.retroverse.studio/)**, where the machine is still under a dust sheet.
+**[Play it in your browser](https://runon-2600.retroverse.studio/)**
 
-**Status, 2026-12-31:** a cartridge that can be played from start to finish. Choose a bag, shake it, and draw three stones: how it is, the snag, and something to try. It has a title screen, a page on how it works, and a code that sends the reading to a phone. There is a [manual](MANUAL.md), and [a box, labels and a poster to print](https://runon-2600.retroverse.studio/print.html). A page that plays it is to come. It began with a [brief](BRIEF.md), and the [journal](JOURNAL.md) tells how it goes.
+**Status, 2026-12-31:** a cartridge that can be played from start to finish. Choose a bag, shake it, and draw three stones: how it is, the snag, and something to try. It has a title screen, a page on how it works, and a code that sends the reading to a phone. There is a [manual](MANUAL.md), and [a box, labels and a poster to print](https://runon-2600.retroverse.studio/print.html). It began with a [brief](BRIEF.md), and the [journal](JOURNAL.md) tells how it goes.
 
 The draw will be fair. Runes were letters. Reading them for yourself, as people do now, is mostly modern, and the pages here will say so. It is for fun: there is no scientific evidence that it tells anybody anything, and nothing here predicts anything.
 
 ## Playing it
 
-Build it, then open `build/runon.bin` in [Stella](https://stella-emu.github.io/):
+[Its page](https://runon-2600.retroverse.studio/#play) plays it, with nothing to install, and has the cartridge file to download. Or build it, then open `build/runon.bin` in [Stella](https://stella-emu.github.io/):
 
     make
     stella -bs 3E build/runon.bin
@@ -33,7 +33,7 @@ RUNON is one of the Fortune Machines, with [NUMERON](https://github.com/retrover
 
 ## The page
 
-`site/` is the page. `index.html` is written by `tools/soon.py` in [fortune-machines](https://github.com/retroverse-studios/fortune-machines), so change it there. `report.html` is the page that a reading's code opens, and keeps readings in the visitor's own browser. `make site` makes the manual's tables, the things to print and the pages of the documents. [`art/`](art/README.md) has the painting on the box, and the words that asked for it.
+`site/` is the page. `index.html` plays the cartridge, with [6502.ts](https://github.com/6502ts/6502.ts), an emulator by Christian Speckner, in `site/player/`. `report.html` is the page that a reading's code opens, and keeps readings in the visitor's own browser. `make site` copies the cartridge in, and makes the manual's tables, the rows of runes on the front page, the things to print and the pages of the documents. [`art/`](art/README.md) has the painting on the box, and the words that asked for it.
 
 ## Who made this, and how
 

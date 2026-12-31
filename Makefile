@@ -48,7 +48,8 @@ test: $(ROM) site/report/data.js
 # The things to print, the manual's tables, and the pages made from the documents. Needs Pillow, pypdf, Node, pandoc, Chrome,
 # pdftoppm and the studio's landing-kit
 # beside this folder.
-site: site/report/data.js
+site: $(ROM) site/report/data.js
+	cp $(ROM) site/runon.bin
 	$(PY) tools/manual.py
 	$(PY) tools/poster.py site/print
 	$(PY) tools/compose_print.py site/print

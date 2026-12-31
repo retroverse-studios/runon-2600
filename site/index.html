@@ -1,6 +1,5 @@
 <!doctype html>
 <html lang="en">
-<!-- Written by tools/soon.py in github.com/retroverse-studios/fortune-machines -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,28 +15,159 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="docs.css">
 <script>if (/^#\d{9}$/.test(location.hash)) location.replace("report.html" + location.hash);</script>
 </head>
 <body style="--light: #e0a765; --dark: #2e1a0c">
+<nav class="bar">
+  <a class="brand" href="./">RUNON</a>
+  <a href="./#play">Play</a>
+  <a href="report.html">Readings</a>
+  <a href="manual.html">Manual</a>
+  <a href="print.html">Print</a>
+  <a href="ai-use.html">How made</a>
+</nav>
 <header>
   <div class="words">
-    <p class="kind">A rune toy for the Atari 2600</p>
+    <p class="kind">A rune toy for the Atari 2600, just for fun</p>
     <h1>RUNON</h1>
     <p class="line">A bag of stones with a rune on each. Shake it and draw three: how it is, the snag, and something to try.</p>
-    <p class="state">The cartridge draws three stones, reads them, and sends them to a phone. There is <a href="manual.html">a manual</a>, with all 69 runes in it, and <a href="print.html">a box, labels and a poster</a> to print.</p>
-    <p class="act"><button class="go" id="lift" type="button" aria-pressed="false">Lift the sheet</button><a href="journal.html">Watch it being made</a><a href="report.html">Readings</a></p>
+    <p class="state">Three bags to choose from, one for each old row of runes. A squirrel looks after them.</p>
+    <p class="act"><a class="go" href="#play">Shake the bag</a><a href="manual.html">Read the manual</a></p>
   </div>
-  <div class="stand" id="stand"><img class="under" src="img/runon.webp" width="520" height="1090" alt="Painting: an old penny arcade machine, lit from inside"><img class="sheet" src="img/sheet.webp" width="520" height="1090" alt=""></div>
+  <div class="stand" id="stand"><img src="img/runon.webp" width="520" height="1090" alt="Painting: an old penny arcade machine, lit from inside"></div>
 </header>
 <main>
+  <section class="play" id="play">
+    <div class="screen" id="screen" tabindex="0" role="application" aria-label="The cartridge's screen. The arrow keys are the stick and Space is the button. Hold Space to shake the bag, and let go to draw a stone.">
+      <canvas id="tv"></canvas>
+      <div class="cover" id="cover"><button class="go" id="power" type="button">Switch on</button><p id="status" role="status"></p></div>
+    </div>
+    <div>
+      <h2>Shake the bag</h2>
+      <ol>
+        <li>Press the button to begin. Down on the title says how it works.</li>
+        <li>Left and right show the three bags, and the button takes one.</li>
+        <li>Ask it something. A question that starts with what or how is best.</li>
+        <li>Hold the button to shake the bag, and let go to draw a stone. Do that three times.</li>
+        <li>Left and right read a stone again. The button goes on to the end, where a code sends the whole reading to your phone.</li>
+      </ol>
+      <p class="act"><button class="fire" id="fire" type="button" disabled>Hold, and let go</button><span class="stick"><button id="left" type="button" aria-label="Left" disabled>◀</button><button id="down" type="button" aria-label="Down" disabled>▼</button><button id="up" type="button" aria-label="Up" disabled>▲</button><button id="right" type="button" aria-label="Right" disabled>▶</button></span><button id="reset" type="button" disabled>Back to the title</button><button id="sound" type="button">Sound on</button></p>
+      <p class="small">On a keyboard, the button is Space and the arrow keys are the stick. It runs in an Atari 2600 emulator in your browser.</p>
+      <p class="small"><a href="runon.bin" download>Download the cartridge file</a> for Stella or a flash cartridge. It is a 64K cartridge of the kind called 3E, and some flash cartridges want the file’s name to end in .3e.</p>
+    </div>
+  </section>
+  <section class="deck">
+    <h2>Three rows, 69 runes</h2>
+    <p>Runes were letters. Each had a sound and a name, and a place in its row. <a href="manual.html#the-elder-futhark">The manual has what each name meant</a>, and what the old verses say.</p>
+<!-- runes -->
+    <details name="row" open><summary>The Elder Futhark<span>24 runes</span></summary>
+    <ul>
+      <li><img src="img/rune-elder-fehu.svg" width="60" height="90" alt="" loading="lazy"><b>Fehu</b>1. f<i>Cattle</i></li>
+      <li><img src="img/rune-elder-uruz.svg" width="60" height="90" alt="" loading="lazy"><b>Uruz</b>2. u<i>Wild ox</i></li>
+      <li><img src="img/rune-elder-thurisaz.svg" width="60" height="90" alt="" loading="lazy"><b>Thurisaz</b>3. th<i>Giant</i></li>
+      <li><img src="img/rune-elder-ansuz.svg" width="60" height="90" alt="" loading="lazy"><b>Ansuz</b>4. a<i>A god</i></li>
+      <li><img src="img/rune-elder-raido.svg" width="60" height="90" alt="" loading="lazy"><b>Raido</b>5. r<i>The ride</i></li>
+      <li><img src="img/rune-elder-kauna.svg" width="60" height="90" alt="" loading="lazy"><b>Kauna</b>6. k<i>A sore?</i></li>
+      <li><img src="img/rune-elder-gebo.svg" width="60" height="90" alt="" loading="lazy"><b>Gebo</b>7. g<i>Gift</i></li>
+      <li><img src="img/rune-elder-wunjo.svg" width="60" height="90" alt="" loading="lazy"><b>Wunjo</b>8. w<i>Joy</i></li>
+      <li><img src="img/rune-elder-hagalaz.svg" width="60" height="90" alt="" loading="lazy"><b>Hagalaz</b>9. h<i>Hail</i></li>
+      <li><img src="img/rune-elder-naudiz.svg" width="60" height="90" alt="" loading="lazy"><b>Naudiz</b>10. n<i>Need</i></li>
+      <li><img src="img/rune-elder-isaz.svg" width="60" height="90" alt="" loading="lazy"><b>Isaz</b>11. i<i>Ice</i></li>
+      <li><img src="img/rune-elder-jera.svg" width="60" height="90" alt="" loading="lazy"><b>Jera</b>12. j<i>Harvest</i></li>
+      <li><img src="img/rune-elder-eihwaz.svg" width="60" height="90" alt="" loading="lazy"><b>Eihwaz</b>13. ei<i>Yew tree</i></li>
+      <li><img src="img/rune-elder-pertho.svg" width="60" height="90" alt="" loading="lazy"><b>Pertho</b>14. p<i>Not known</i></li>
+      <li><img src="img/rune-elder-algiz.svg" width="60" height="90" alt="" loading="lazy"><b>Algiz</b>15. z<i>Elk?</i></li>
+      <li><img src="img/rune-elder-sowilo.svg" width="60" height="90" alt="" loading="lazy"><b>Sowilo</b>16. s<i>Sun</i></li>
+      <li><img src="img/rune-elder-tiwaz.svg" width="60" height="90" alt="" loading="lazy"><b>Tiwaz</b>17. t<i>The god Tyr</i></li>
+      <li><img src="img/rune-elder-berkanan.svg" width="60" height="90" alt="" loading="lazy"><b>Berkanan</b>18. b<i>Birch</i></li>
+      <li><img src="img/rune-elder-ehwaz.svg" width="60" height="90" alt="" loading="lazy"><b>Ehwaz</b>19. e<i>Horse</i></li>
+      <li><img src="img/rune-elder-mannaz.svg" width="60" height="90" alt="" loading="lazy"><b>Mannaz</b>20. m<i>Person</i></li>
+      <li><img src="img/rune-elder-laguz.svg" width="60" height="90" alt="" loading="lazy"><b>Laguz</b>21. l<i>Water</i></li>
+      <li><img src="img/rune-elder-ingwaz.svg" width="60" height="90" alt="" loading="lazy"><b>Ingwaz</b>22. ng<i>The god Ing</i></li>
+      <li><img src="img/rune-elder-othala.svg" width="60" height="90" alt="" loading="lazy"><b>Othala</b>23. o<i>Family land</i></li>
+      <li><img src="img/rune-elder-dagaz.svg" width="60" height="90" alt="" loading="lazy"><b>Dagaz</b>24. d<i>Day</i></li>
+    </ul></details>
+    <details name="row"><summary>The Younger Futhark<span>16 runes</span></summary>
+    <ul>
+      <li><img src="img/rune-younger-fe.svg" width="60" height="90" alt="" loading="lazy"><b>Fe</b>1. f<i>Wealth</i></li>
+      <li><img src="img/rune-younger-ur.svg" width="60" height="90" alt="" loading="lazy"><b>Ur</b>2. u<i>Drizzle</i></li>
+      <li><img src="img/rune-younger-thurs.svg" width="60" height="90" alt="" loading="lazy"><b>Thurs</b>3. th<i>Giant</i></li>
+      <li><img src="img/rune-younger-oss.svg" width="60" height="90" alt="" loading="lazy"><b>Oss</b>4. o<i>River mouth</i></li>
+      <li><img src="img/rune-younger-reid.svg" width="60" height="90" alt="" loading="lazy"><b>Reid</b>5. r<i>Riding</i></li>
+      <li><img src="img/rune-younger-kaun.svg" width="60" height="90" alt="" loading="lazy"><b>Kaun</b>6. k<i>A sore</i></li>
+      <li><img src="img/rune-younger-hagall.svg" width="60" height="90" alt="" loading="lazy"><b>Hagall</b>7. h<i>Hail</i></li>
+      <li><img src="img/rune-younger-naud.svg" width="60" height="90" alt="" loading="lazy"><b>Naud</b>8. n<i>Need</i></li>
+      <li><img src="img/rune-younger-is.svg" width="60" height="90" alt="" loading="lazy"><b>Is</b>9. i<i>Ice</i></li>
+      <li><img src="img/rune-younger-ar.svg" width="60" height="90" alt="" loading="lazy"><b>Ar</b>10. a<i>Good year</i></li>
+      <li><img src="img/rune-younger-sol.svg" width="60" height="90" alt="" loading="lazy"><b>Sol</b>11. s<i>Sun</i></li>
+      <li><img src="img/rune-younger-tyr.svg" width="60" height="90" alt="" loading="lazy"><b>Tyr</b>12. t<i>The god Tyr</i></li>
+      <li><img src="img/rune-younger-bjarkan.svg" width="60" height="90" alt="" loading="lazy"><b>Bjarkan</b>13. b<i>Birch</i></li>
+      <li><img src="img/rune-younger-madr.svg" width="60" height="90" alt="" loading="lazy"><b>Madr</b>14. m<i>Person</i></li>
+      <li><img src="img/rune-younger-logr.svg" width="60" height="90" alt="" loading="lazy"><b>Logr</b>15. l<i>Water</i></li>
+      <li><img src="img/rune-younger-yr.svg" width="60" height="90" alt="" loading="lazy"><b>Yr</b>16. r<i>Yew</i></li>
+    </ul></details>
+    <details name="row"><summary>The Anglo-Saxon runes<span>29 runes</span></summary>
+    <ul>
+      <li><img src="img/rune-saxon-feoh.svg" width="60" height="90" alt="" loading="lazy"><b>Feoh</b>1. f<i>Wealth</i></li>
+      <li><img src="img/rune-saxon-ur.svg" width="60" height="90" alt="" loading="lazy"><b>Ur</b>2. u<i>Wild ox</i></li>
+      <li><img src="img/rune-saxon-thorn.svg" width="60" height="90" alt="" loading="lazy"><b>Thorn</b>3. th<i>Thorn</i></li>
+      <li><img src="img/rune-saxon-os.svg" width="60" height="90" alt="" loading="lazy"><b>Os</b>4. o<i>Mouth</i></li>
+      <li><img src="img/rune-saxon-rad.svg" width="60" height="90" alt="" loading="lazy"><b>Rad</b>5. r<i>Riding</i></li>
+      <li><img src="img/rune-saxon-cen.svg" width="60" height="90" alt="" loading="lazy"><b>Cen</b>6. c<i>Torch</i></li>
+      <li><img src="img/rune-saxon-gyfu.svg" width="60" height="90" alt="" loading="lazy"><b>Gyfu</b>7. g<i>Gift</i></li>
+      <li><img src="img/rune-saxon-wynn.svg" width="60" height="90" alt="" loading="lazy"><b>Wynn</b>8. w<i>Joy</i></li>
+      <li><img src="img/rune-saxon-haegl.svg" width="60" height="90" alt="" loading="lazy"><b>Haegl</b>9. h<i>Hail</i></li>
+      <li><img src="img/rune-saxon-nyd.svg" width="60" height="90" alt="" loading="lazy"><b>Nyd</b>10. n<i>Need</i></li>
+      <li><img src="img/rune-saxon-is.svg" width="60" height="90" alt="" loading="lazy"><b>Is</b>11. i<i>Ice</i></li>
+      <li><img src="img/rune-saxon-ger.svg" width="60" height="90" alt="" loading="lazy"><b>Ger</b>12. y<i>Harvest</i></li>
+      <li><img src="img/rune-saxon-eoh.svg" width="60" height="90" alt="" loading="lazy"><b>Eoh</b>13. eo<i>Yew tree</i></li>
+      <li><img src="img/rune-saxon-peorth.svg" width="60" height="90" alt="" loading="lazy"><b>Peorth</b>14. p<i>Not known</i></li>
+      <li><img src="img/rune-saxon-eolhx.svg" width="60" height="90" alt="" loading="lazy"><b>Eolhx</b>15. x<i>Sedge</i></li>
+      <li><img src="img/rune-saxon-sigel.svg" width="60" height="90" alt="" loading="lazy"><b>Sigel</b>16. s<i>Sun</i></li>
+      <li><img src="img/rune-saxon-tir.svg" width="60" height="90" alt="" loading="lazy"><b>Tir</b>17. t<i>Guiding star</i></li>
+      <li><img src="img/rune-saxon-beorc.svg" width="60" height="90" alt="" loading="lazy"><b>Beorc</b>18. b<i>Birch</i></li>
+      <li><img src="img/rune-saxon-eh.svg" width="60" height="90" alt="" loading="lazy"><b>Eh</b>19. e<i>Horse</i></li>
+      <li><img src="img/rune-saxon-mann.svg" width="60" height="90" alt="" loading="lazy"><b>Mann</b>20. m<i>Person</i></li>
+      <li><img src="img/rune-saxon-lagu.svg" width="60" height="90" alt="" loading="lazy"><b>Lagu</b>21. l<i>The sea</i></li>
+      <li><img src="img/rune-saxon-ing.svg" width="60" height="90" alt="" loading="lazy"><b>Ing</b>22. ng<i>The hero Ing</i></li>
+      <li><img src="img/rune-saxon-ethel.svg" width="60" height="90" alt="" loading="lazy"><b>Ethel</b>23. oe<i>Home</i></li>
+      <li><img src="img/rune-saxon-daeg.svg" width="60" height="90" alt="" loading="lazy"><b>Daeg</b>24. d<i>Day</i></li>
+      <li><img src="img/rune-saxon-ac.svg" width="60" height="90" alt="" loading="lazy"><b>Ac</b>25. a<i>Oak</i></li>
+      <li><img src="img/rune-saxon-aesc.svg" width="60" height="90" alt="" loading="lazy"><b>Aesc</b>26. ae<i>Ash tree</i></li>
+      <li><img src="img/rune-saxon-yr.svg" width="60" height="90" alt="" loading="lazy"><b>Yr</b>27. y<i>A bow?</i></li>
+      <li><img src="img/rune-saxon-ior.svg" width="60" height="90" alt="" loading="lazy"><b>Ior</b>28. io<i>Beaver? Eel?</i></li>
+      <li><img src="img/rune-saxon-ear.svg" width="60" height="90" alt="" loading="lazy"><b>Ear</b>29. ea<i>The earth?</i></li>
+    </ul></details>
+<!-- /runes -->
+  </section>
+  <section class="paper">
+    <h2>For the wall and the shelf</h2>
+    <p>The poster has all 69 runes, and how to do it with pebbles and a sock. <a href="print.html">Everything to print is on one page</a>, and it is free.</p>
+    <ul>
+      <li><img src="print/poster-small.jpg" width="700" height="990" alt="A dark poster of all 69 runes in three rows, on stone, wood and bone, each with its name, number, letter and meaning" loading="lazy"><a href="print/runon-poster-a3.pdf">The poster, A3 (PDF)</a></li>
+      <li><img src="print/box-front-small.jpg" width="600" height="800" alt="The box: a red squirrel stands on a leather bag full of pebbles under green northern lights, with blank pieces of stone, wood and bone down the side" loading="lazy"><a href="print/runon-box.pdf">The box (PDF)</a></li>
+      <li><img src="print/label-front-small.jpg" width="600" height="724" alt="The cartridge label, with the same squirrel" loading="lazy"><a href="print.html">The labels, on A4 or Letter</a></li>
+    </ul>
+  </section>
   <section class="about">
-    <div><h2>Three bags</h2><p>Choose the Elder Futhark, the Younger Futhark that the Vikings used, or the Anglo-Saxon runes. Each bag has words of its own.</p></div>
-    <div><h2>Letters</h2><p>Runes were letters, and people wrote with them. Reading them for yourself, as people do now, is mostly modern.</p></div>
-    <div><h2>What these are not</h2><p>Hate groups misuse some runes. RUNON does not. A rune is always shown with its name and its place in its row, and none is used as an emblem.</p></div>
+    <div><h2>Three, one at a time</h2><p>In about 98 AD a Roman wrote that people in Germany threw marked strips of wood on a white cloth and picked up three. Nobody can say whether the marks were runes.</p></div>
+    <div><h2>The draw is fair</h2><p>Every stone in the bag is as likely as the others, and one that is out stays out. There are 207 readings, three for each rune.</p></div>
+    <div><h2>What these are not</h2><p>Hate groups misuse some runes. RUNON does not. A rune is always shown with its name and its row, and none is used as an emblem. <a href="manual.html#what-they-are-not">The manual says more</a>.</p></div>
+  </section>
+  <section class="phone" id="what">
+    <h2>What this is</h2>
+    <p><b>It is for fun.</b> There is no scientific evidence that stones in a bag can tell you about yourself or your future. Nothing here predicts anything, and none of it is advice.</p>
+    <p>The letters are real, and so are the verses about them. Reading them for yourself is mostly a modern idea, and you are welcome to argue.</p>
+  </section>
+  <section class="phone">
+    <h2>Private, unless you share it</h2>
+    <p>At the end, the Atari draws a QR code if you ask for it, and the full reading opens on your phone, with much more about each stone. No server gets it. The stones are in the part of the link after the #, and a browser keeps that part to itself.</p>
+    <p>Have you got a bag of runes, or some pebbles and a pen? <a href="report.html#make">Say which three you drew</a>, and the same page reads them.</p>
   </section>
   <section class="kin">
     <h2>The Fortune Machines</h2>
-    <p>RUNON is one of eight, and seven can be played from start to finish. They stand together in <a href="https://fortune.retroverse.studio/">the arcade</a>.</p>
+    <p>RUNON is the last of eight, and all of them can be played. They stand together in <a href="https://fortune.retroverse.studio/">the arcade</a>.</p>
     <ul>
       <li><a href="https://numeron-2600.retroverse.studio/"><img src="img/kin-numeron.webp" width="150" height="314" alt="" loading="lazy">NUMERON<span>Numbers</span></a></li>
       <li><a href="https://astron-2600.retroverse.studio/"><img src="img/kin-astron.webp" width="150" height="314" alt="" loading="lazy">ASTRON<span>The sky</span></a></li>
@@ -51,9 +181,10 @@
 </main>
 <footer>
   <p>It is for fun. There is no scientific evidence that it tells you anything, and nothing here predicts anything.</p>
-  <p>RUNON is Michael Borck’s idea, made with the help of generative AI models, the paintings here included. <a href="ai-use.html">How AI was used</a> says which parts. It is free, and <a href="https://github.com/retroverse-studios/runon-2600">the code is open</a>.</p>
+  <p>RUNON is Michael Borck’s idea, made with the help of generative AI models, the paintings here included. <a href="ai-use.html">How AI was used</a> says which parts, <a href="art.html">the art</a> has the words behind the painting on the box, and <a href="journal.html">the journal</a> has the story so far. It is free, and <a href="https://github.com/retroverse-studios/runon-2600">the code is open</a>.</p>
   <p>From <a href="https://2600.retroverse.studio/">RetroVerse 2600</a>. Not made or endorsed by Atari.</p>
 </footer>
-<script src="sheet.js"></script>
+<script src="player/player.js"></script>
+<script src="play.js"></script>
 </body>
 </html>

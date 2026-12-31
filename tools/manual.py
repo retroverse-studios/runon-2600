@@ -1,6 +1,7 @@
-"""The three tables of runes in MANUAL.md, and a picture of each rune, from the tables that the cartridge is made from.
+"""The three tables of runes in MANUAL.md, the three rows on the front page, and a picture of each rune, from the tables that the cartridge is made from.
 
-    python3 tools/manual.py             writes site/img/rune-*.svg, and the tables between the manual's markers
+    python3 tools/manual.py             writes site/img/rune-*.svg, the tables between the manual's markers,
+                                       and the rows between the ones in site/index.html
 """
 import os, re
 
@@ -31,5 +32,21 @@ def main():
     open(path, "w").write(text)
 
 
+def rows():
+    """The three rows on the front page. Each opens by itself, and shuts the others."""
+    path, out = os.path.join(ROOT, "site", "index.html"), []
+    for k, ((row, rs), (name, _, _)) in enumerate(zip(runes.ROWS, web_data.BAGS)):
+        out.append(f'    <details name="row"{"" if k else " open"}><summary>{name}<span>{len(rs)} runes</span></summary>\n    <ul>')
+        for i, (_, n, letter, means) in enumerate(rs):
+            out.append(f'      <li><img src="img/rune-{row.lower()}-{n.lower()}.svg" width="60" height="90" alt="" loading="lazy">'
+                       f'<b>{n.title()}</b>{i + 1}. {letter.lower()}<i>{web_data.small(means)}</i></li>')
+        out.append("    </ul></details>")
+    text = open(path).read()
+    text, n = re.subn(r"(<!-- runes -->\n).*?(<!-- /runes -->)", lambda m: m[1] + "\n".join(out) + "\n" + m[2], text, flags=re.S)
+    assert n == 1
+    open(path, "w").write(text)
+
+
 if __name__ == "__main__":
     main()
+    rows()
