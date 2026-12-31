@@ -42,3 +42,5 @@
 - **What was dropped.** Two facts written from memory could not be found on a page, so they are on the list in [`book/TO-CHECK.md`](book/TO-CHECK.md) and not in the book.
 
 **The big version is begun, 2026-12-31.** It is [RUNON for the web](https://runon.retroverse.studio/), with a journal of its own. It throws the whole bag, which was in this cartridge's brief and never built.
+
+**The report page leads on to the big version, 2026-12-31.** A reading that is open there goes with the link, after the #.

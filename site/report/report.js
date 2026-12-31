@@ -46,6 +46,7 @@ function part(p, i, made) {
 }
 function draw() {
   const r = shown;
+  $("big").href = "https://runon.retroverse.studio/" + (r ? "#" + r.code : "");
   $("report").hidden = !r;
   $("howto").hidden = !!r;
   if (!r) return;
