@@ -44,3 +44,5 @@
 **The big version is begun, 2026-12-31.** It is [RUNON for the web](https://runon.retroverse.studio/), with a journal of its own. It throws the whole bag, which was in this cartridge's brief and never built.
 
 **The report page leads on to the big version, 2026-12-31.** A reading that is open there goes with the link, after the #.
+
+**A mistake in the book, put right 2026-12-31.** Gyda's stick from Bergen says that he should *go* home, and the book had *come* home. It turned up when the stick was looked up in a list of all the inscriptions, for the map in the big RUNON.

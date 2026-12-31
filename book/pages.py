@@ -208,9 +208,9 @@ def book():
 <h3>Where did the letters come from?</h3><p>Nobody is quite sure. A few of them look very like Roman ones. Look at R, and B, and see. There were other alphabets about as well, in the north of Italy, and all of those go back to the same very old one that ours does. So a rune and the letters in this book are cousins.</p>
 <p>Somebody up north saw writing, probably on something that a Roman had, and thought that it was a good idea. And then they made their own, with corners.</p>
 <h3>What does the word mean?</h3><p><i>Rune</i> is usually said to come from an old word for a secret, or a whisper. People like that very much. But if you cannot read, all writing is a secret.</p>"""),
-        ("bergen", "", """<h2>Come home</h2><p>In July 1955 there was a terrible fire on the old waterfront at Bergen, in Norway. When it was over they dug down into the ground, before they built anything new. And in the wet earth, under eight hundred years of other people, there were <b>sticks</b>.</p>
+        ("bergen", "", """<h2>Go home</h2><p>In July 1955 there was a terrible fire on the old waterfront at Bergen, in Norway. When it was over they dug down into the ground, before they built anything new. And in the wet earth, under eight hundred years of other people, there were <b>sticks</b>.</p>
 <p>They were little ones, most of them pine, shaved flat, and they had runes on them. In the end there were about 670 bits of writing. Nobody had expected it. Runes were supposed to be for kings, and for the dead, and these were <i>notes</i>.</p>
-<table class="plain"><tr><th>A love letter</th><td>My darling, kiss me.</td></tr><tr><th>A message</th><td>Gyda says that you are to come home.</td></tr><tr><th>A lot of these</th><td>Whose it is.</td></tr><tr><th>Several</th><td>Hail Mary.</td></tr><tr><th>At least one</th><td>that is too rude for this book.</td></tr></table>
+<table class="plain"><tr><th>A love letter</th><td>My darling, kiss me.</td></tr><tr><th>A message</th><td>Gyda says that you should go home.</td></tr><tr><th>A lot of these</th><td>Whose it is.</td></tr><tr><th>Several</th><td>Hail Mary.</td></tr><tr><th>At least one</th><td>that is too rude for this book.</td></tr></table>
 <p>There are orders and bits of business. There are the letters of the row, in order, from people who were learning them. There is a wax tablet with a <b>secret letter</b> hidden in the wood underneath the wax. It is trying to get somebody to change sides in a war.</p>
 <h3>Think about Gyda</h3><p>Somebody took that stick to a man in a tavern, we should think, and he read it, and dropped it on the floor. And that is all we know about either of them.</p>
 <p>It might have been sent last week. He is still not home.</p>"""),
@@ -282,7 +282,7 @@ def book():
 <p>There had not been any priest-kings. He wanted there to have been.</p>
 <h3>Who read it</h3><p>Some of the people who read it wanted that too. They thought that they were better than everybody else, and here was an old alphabet that said so. It went from them to the Nazis, and Himmler put runes on the collars, and the flags, and the rings of the SS.</p>
 <p>So they went on to the uniforms of people who murdered millions. And there are groups who still wear them for that now.</p>
-<h3>What had the runes done?</h3><p>Nothing. They had been on combs, and walrus skulls. They said <i>Eysteinn owns me</i>, and <i>kiss me</i>, and <i>come home</i>. There is not one word in all that old writing about a pure race of anything.</p>"""),
+<h3>What had the runes done?</h3><p>Nothing. They had been on combs, and walrus skulls. They said <i>Eysteinn owns me</i>, and <i>kiss me</i>, and <i>go home</i>. There is not one word in all that old writing about a pure race of anything.</p>"""),
         ("badges", "", """<h2>How to be careful</h2><p>So these are letters, and some of them have been used as badges by people who hate. You ought to know which, and it is not hard to do it properly.</p>
 <h3>Which ones</h3><p>These are the ones that are used the most. We have said so beside each of them in part two.</p>
 <ul><li><b>Othala</b>, and <b>Ethel</b>, which is the same one in England.</li><li><b>Algiz</b> and <b>Eolhx</b>, and <b>Madr</b>, which is the same shape in the Younger row. They called it the <i>life rune</i>, and the other way up, which is <b>Yr</b>, was death. That was made up as well.</li><li><b>Tiwaz</b>, with <b>Tyr</b> and <b>Tir</b>.</li><li><b>Sowilo</b>, <b>Sol</b> and <b>Sigel</b>, most of all when there are two side by side.</li></ul>
@@ -360,5 +360,5 @@ def book():
 
 
 CONTENTS = [("start", "Two minutes"), ("which", "Part one: the bag"), ("shake", "Shake, and take three"), ("elder", "Part two: the Elder runes"), ("younger", "The Younger runes"), ("saxon", "The Anglo-Saxon runes"),
-            ("tale1", "Part three: a whole reading"), ("others", "Reading for other people"), ("comb", "Part four: letters"), ("bergen", "Come home"), ("lots", "Part five: and fortunes"), ("squirrel", "The squirrel"),
+            ("tale1", "Part three: a whole reading"), ("others", "Reading for other people"), ("comb", "Part four: letters"), ("bergen", "Go home"), ("lots", "Part five: and fortunes"), ("squirrel", "The squirrel"),
             ("badges", "How to be careful"), ("works", "Does it work?"), ("games", "Games"), ("words", "Long words"), ("own", "Pages to fill in"), ("sources", "Where it came from")]
