@@ -23,6 +23,10 @@ Three stones, one at a time, because of Tacitus. In about 98 AD he wrote that pe
 
 A 64K cartridge of the 3E kind, on the studio's lab kit, which is copied into `kit/`. It needs [dasm](https://dasm-assembler.github.io/) and Python 3. The cloth is kept in two banks of the cartridge's RAM: one is drawn while the other is shown, and showing them in turn shakes the bag. `tools/runes.py` has the strokes of all 69 runes, `words/readings.txt` has the 207 readings, and `make sheet` draws every rune on one sheet. `words/runes.txt` has the longer words for the report page and the manual. `make test` plays the cartridge and checks it.
 
+## The bigger one
+
+[RUNON for the web](https://runon.retroverse.studio/) tips the whole bag out on a blanket, and opens this cartridge's readings too. It is [a project of its own](https://github.com/retroverse-studios/runon).
+
 ## What these are not
 
 Runes are letters that belong to history, and hate groups misuse some of them. This project does not. A rune is always shown with its name and its place in its row, and none is used as an emblem.

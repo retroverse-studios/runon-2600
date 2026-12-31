@@ -42,6 +42,8 @@ Read the League's list through before the first drawing is published.
 
 ## The big one, *proposed*
 
+**Begun,** 2026-12-31, in [a project of its own](https://github.com/retroverse-studios/runon), and live at [runon.retroverse.studio](https://runon.retroverse.studio/). This was the plan:
+
 Carved stones, wood and bone, one material for each row. The rune poems side by side with our words. A map of where each row was used.
 
 ## What was built, 2026-12-31
