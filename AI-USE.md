@@ -1,6 +1,6 @@
 # How AI was used
 
-RUNON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-31: a brief, a page, a cartridge that gives a whole reading and sends it to a phone, a manual, things to print, and a page that plays it.
+RUNON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-31: a brief, a page, a cartridge that gives a whole reading and sends it to a phone, a manual, things to print, a page that plays it, and a trailer.
 
 ## What generative AI models did
 
@@ -17,7 +17,7 @@ RUNON is made with the help of generative AI models. This page says what they di
 
 ## What I did
 
-I asked what could follow NUMERON, ASTRON and ARCANON, named runes as one of them, and asked for a brief. I agreed to the name. I asked for every one to work on the Atari 2600, and for all three rows of runes to be in this one. When BIORON was finished I said to start it. I looked at the first cartridge, and asked for a title, a page about how it works, and QR codes for the manual and for a longer reading. I said yes to the squirrel, and to a box, labels and a poster, asked for the dust sheet to come off, and said yes to a trailer.
+I asked what could follow NUMERON, ASTRON and ARCANON, named runes as one of them, and asked for a brief. I agreed to the name. I asked for every one to work on the Atari 2600, and for all three rows of runes to be in this one. When BIORON was finished I said to start it. I looked at the first cartridge, and asked for a title, a page about how it works, and QR codes for the manual and for a longer reading. I said yes to the squirrel, and to a box, labels and a poster, asked for the dust sheet to come off, and said yes to a trailer. I watched it and said yes to publishing it. I like the tree and its squirrel, and asked for them to stay our own.
 
 I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.
 

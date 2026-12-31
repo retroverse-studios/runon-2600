@@ -17,6 +17,8 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="docs.css">
 <script>if (/^#\d{9}$/.test(location.hash)) location.replace("report.html" + location.hash);</script>
+<link rel="stylesheet" href="trailer/player.css">
+<script src="trailer/player.js" defer></script>
 </head>
 <body style="--light: #e0a765; --dark: #2e1a0c">
 <nav class="bar">
@@ -27,13 +29,14 @@
   <a href="print.html">Print</a>
   <a href="ai-use.html">How made</a>
 </nav>
-<header>
+<header data-trailer-stage>
   <div class="words">
     <p class="kind">A rune toy for the Atari 2600, just for fun</p>
     <h1>RUNON</h1>
     <p class="line">A bag of stones with a rune on each. Shake it and draw three: how it is, the snag, and something to try.</p>
     <p class="state">Three bags to choose from, one for each old row of runes. A squirrel looks after them.</p>
-    <p class="act"><a class="go" href="#play">Shake the bag</a><a href="manual.html">Read the manual</a></p>
+    <p class="act"><a class="go" href="#play">Shake the bag</a><a href="manual.html">Read the manual</a>
+<!-- trailer --><a class="go plain" data-poster="trailer/runon.jpg" data-trailer data-captions="trailer/runon.vtt" href="trailer/runon.mp4" aria-label="Watch the RUNON trailer, 52 seconds">Watch the trailer <span class="rv-time">0:52</span></a><!-- /trailer --></p>
   </div>
   <div class="stand" id="stand"><img src="img/runon.webp" width="520" height="1090" alt="Painting: an old penny arcade machine, lit from inside"></div>
 </header>

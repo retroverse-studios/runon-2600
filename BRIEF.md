@@ -52,6 +52,7 @@ Carved stones, wood and bone, one material for each row. The rune poems side by 
 - **The Elder row's order** is the one on the Vadstena bracteate. The Kylver stone has two pairs the other way round.
 - **Doubtful names** have a question mark, or say that the meaning is not known.
 - **The title** has a squirrel, after Ratatoskr, and no rune.
+- **Our own tree and squirrel.** Michael likes the tree in the middle of the world with its squirrel, and asked to keep it unique. Both come from Norse poems written down in the 1200s, which belong to nobody. How ours look, and what they say, is our own. Nothing is taken from the films, comics and games that use the same stories: no gods from them, no names they made up, and no look that is theirs.
 - **The codes.** One opens the manual, and one opens the reading with longer words. 64K in all.
 - **Care.** The League's pages were read before anything was drawn. They name Othala, the life rune, Tyr, the double S, the Wolfsangel and the sunwheel, and say to judge each by where it appears. The last two are not in any of our rows. Every stone shows its name and its place in its row, and there is one of each in a bag, so there is never a double S.
 

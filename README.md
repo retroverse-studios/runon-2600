@@ -4,7 +4,7 @@ A rune toy for the Atari 2600. Choose a bag of stones: the Elder Futhark, the Yo
 
 **[Play it in your browser](https://runon-2600.retroverse.studio/)**
 
-**Status, 2026-12-31:** a cartridge that can be played from start to finish. Choose a bag, shake it, and draw three stones: how it is, the snag, and something to try. It has a title screen, a page on how it works, and a code that sends the reading to a phone. There is a [manual](MANUAL.md), and [a box, labels and a poster to print](https://runon-2600.retroverse.studio/print.html). It began with a [brief](BRIEF.md), and the [journal](JOURNAL.md) tells how it goes.
+**Status, 2026-12-31:** a cartridge that can be played from start to finish. Choose a bag, shake it, and draw three stones: how it is, the snag, and something to try. It has a title screen, a page on how it works, and a code that sends the reading to a phone. [Its page](https://runon-2600.retroverse.studio/) plays it, and has a trailer. There is a [manual](MANUAL.md), and [a box, labels and a poster to print](https://runon-2600.retroverse.studio/print.html). It began with a [brief](BRIEF.md), and the [journal](JOURNAL.md) tells how it goes.
 
 The draw will be fair. Runes were letters. Reading them for yourself, as people do now, is mostly modern, and the pages here will say so. It is for fun: there is no scientific evidence that it tells anybody anything, and nothing here predicts anything.
 

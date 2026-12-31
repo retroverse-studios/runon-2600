@@ -31,4 +31,4 @@
 
 **The sheet comes off, 2026-12-31.** Michael said yes, so the page plays the cartridge. The big button says "Hold, and let go", because that is how a stone comes out. All 69 runes are on the page in their three rows, each with its name, number, letter and meaning, and one row is open at a time. RUNON was the last machine under a sheet. All eight in the arcade are lit.
 
-**A trailer, 2026-12-31.** Michael said yes to one. It is about the squirrel, who carries all the messages in the world and has one for you. It ends with the stone that nobody understands.
+**A trailer, 2026-12-31.** Michael said yes to one. It is about the squirrel, who carries all the messages in the world and has one for you. It ends with the stone that nobody understands. Michael watched it, said it looks great, and it went on the page the same day. He likes the tree in the middle of the world with one squirrel, and wants it kept unique, so the brief now has a rule: the old poems are anybody's, and nothing comes from the films, comics and games that use them.
