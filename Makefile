@@ -56,5 +56,9 @@ site: $(ROM) site/report/data.js
 	node ../landing-kit/pages.mjs
 	node ../landing-kit/pages.mjs check
 
-.PHONY: all test sheet site
+# The book for beginners. Needs Pillow, pypdf, Chrome, pdftotext and pdftoppm.
+book:
+	$(PY) book/make.py
+
+.PHONY: all test sheet site book
 .DELETE_ON_ERROR:

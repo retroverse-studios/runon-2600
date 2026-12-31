@@ -32,3 +32,11 @@
 **The sheet comes off, 2026-12-31.** Michael said yes, so the page plays the cartridge. The big button says "Hold, and let go", because that is how a stone comes out. All 69 runes are on the page in their three rows, each with its name, number, letter and meaning, and one row is open at a time. RUNON was the last machine under a sheet. All eight in the arcade are lit.
 
 **A trailer, 2026-12-31.** Michael said yes to one. It is about the squirrel, who carries all the messages in the world and has one for you. It ends with the stone that nobody understands. Michael watched it, said it looks great, and it went on the page the same day. He likes the tree in the middle of the world with one squirrel, and wants it kept unique, so the brief now has a rule: the old poems are anybody's, and nothing comes from the films, comics and games that use them.
+
+**A book for beginners, 2026-12-31.** Michael said to start it once the trailer was up. *Shaking things up* is 84 pages, for doing it with pebbles and a sock.
+
+- **The story** is about the squirrel's job. Nell carries messages between her dad, at the bottom of some stairs, and Mrs Pell, at the top. In the old tale the squirrel makes the messages worse. Nell has been making them nicer, and that has turned out just as badly.
+- **What runes were for** gets as much room as fortunes do. People wrote "Eysteinn owns me" on a bit of wood, and "my darling, kiss me", and that Gyda says to come home. It seemed the best answer to anybody who wants these letters to mean something grim.
+- **The misuse** has two plain pages: how it happened, which runes, and what to do about it. Each of the twelve runes concerned points to them.
+- **The edges.** A tree runs down the outside of every page, and the squirrel climbs it if you flick them. The first one was made of dots, and looked like a carrot.
+- **What was dropped.** Two facts written from memory could not be found on a page, so they are on the list in [`book/TO-CHECK.md`](book/TO-CHECK.md) and not in the book.

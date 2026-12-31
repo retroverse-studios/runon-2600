@@ -6,6 +6,7 @@
     { "from": "AI-USE.md", "to": "ai-use.html" },
     { "from": "art/README.md", "to": "art.html" },
     { "from": "JOURNAL.md", "to": "journal.html" },
-    { "from": "BRIEF.md", "to": "brief.html" }
+    { "from": "BRIEF.md", "to": "brief.html" },
+    { "from": "book/TO-CHECK.md", "to": "to-check.html" }
   ]
 }
