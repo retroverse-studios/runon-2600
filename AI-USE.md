@@ -22,6 +22,10 @@ I asked what could follow NUMERON, ASTRON and ARCANON, named runes as one of the
 
 I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.
 
+## The song
+
+*Three Stones from the Bag*, the song on the game's page, is not in the cartridge. Generative AI models wrote its words, from the cartridge's README, brief and readings, and made its music and singing. Michael Borck picked it by ear from three takes. [How the song was made](https://third-voice.retroverse.studio/making-of.html) is told in the Third Voice project, which keeps a song for each game.
+
 ## What AI did not make
 
 The fonts on the page are Limelight, by Eben Sorkin, and Alegreya Sans, by Juan Pablo del Peral. The runes are the letters of peoples of northern Europe. What we know of their names comes from old rune poems, and from the scholars who edited them. The readings of two rows start from the verses in those poems, in the translation by Bruce Dickins, and none of the translation is copied. The shapes were checked against a typeface that has every rune. The lab kit under the cartridge is this studio's own, made in the same way. dasm assembles the code. On the page the cartridge runs in [6502.ts](https://github.com/6502ts/6502.ts), an emulator by Christian Speckner. The brief lists where the facts came from.
